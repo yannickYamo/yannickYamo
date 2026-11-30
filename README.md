@@ -18,6 +18,8 @@ The throughline: make the technology disappear, and absorb the complexity so the
 
 🕯️ **[Epitaph](https://github.com/yannickYamo/epitaph)** - [generative art, edge AI, embedded systems, Raspberry Pi] - is an art installation where a language model runs on a small computer that I take away from it piece by piece while it's still thinking, until it dies and a new one is born. You get to watch how much of what a mind says comes from the mind, and how much from the machine shrinking around it.
 
+🐶 **[Pomeranian](https://github.com/yannickYamo/pomeranian)** - [UI design, UX, motion, accessibility, agent skills, Claude Code] - is a design skill for coding agents that builds interfaces from decided defaults or from a link, mockup or feeling, then measures every screen in a browser before you see it.
+
 🧰 **[skills](https://github.com/yannickYamo/skills)** - [AI skills, product strategy, go-to-market, Claude Code] - is a set of AI skills for Claude Code covering product marketing, strategy and go-to-market. You get an agent that does that work the way a senior operator would, from the first run.
 
 🧭 **[StratOS](https://getstratos.ai)** - [AI agents, product strategy, go-to-market, SaaS] - helps early-stage teams decide who to sell to, what to say, what to charge and what to build next. Their agents read those decisions before building anything. Each decision spells out what would prove it wrong, and StratOS flags it when that happens.
