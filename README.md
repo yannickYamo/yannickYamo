@@ -18,6 +18,8 @@ The throughline: make the technology disappear, and absorb the complexity so the
 
 🕯️ **[Epitaph](https://github.com/yannickYamo/epitaph)** - [generative art, edge AI, embedded systems, Raspberry Pi] - is an art installation where a language model runs on a small computer that I take away from it piece by piece while it's still thinking, until it dies and a new one is born. You get to watch how much of what a mind says comes from the mind, and how much from the machine shrinking around it.
 
+📐 **[Underneath](https://github.com/yannickYamo/underneath)** - [interactive mathematics, data visualization, React, signal processing, machine learning] - opens up five everyday machines so you can move their parts and watch the maths work: a phone naming a song in a noisy bar, a search engine ranking pages, a photo shrunk to a tenth, a lidar following someone it can no longer see, and a small network learning a rule. A passion project, and you can [try it in your browser](https://yannickyamo.github.io/underneath/).
+
 🐶 **[Pomeranian](https://github.com/yannickYamo/pomeranian)** - [product design, UX, design agent, software factories, coding agents] - the design agent for software factories: it starts from your customer, puts the answer they came for first, and only ships what a great product team would.
 
 🧰 **[skills](https://github.com/yannickYamo/skills)** - [AI skills, product strategy, go-to-market, Claude Code] - is a set of AI skills for Claude Code covering product marketing, strategy and go-to-market. You get an agent that does that work the way a senior operator would, from the first run.
