@@ -20,7 +20,7 @@ The throughline: make the technology disappear, and absorb the complexity so the
 
 📐 **[Underneath](https://github.com/yannickYamo/underneath)** - [interactive mathematics, data visualization, React, signal processing, machine learning] - interactive explainers for five everyday algorithms and apps: interact with them and watch the math recompute live, from song recognition and PageRank to image compression, tracking through occlusion, and a small neural network. [Runs in your browser](https://yannickyamo.github.io/underneath/).
 
-🐶 **[Pomeranian](https://github.com/yannickYamo/pomeranian)** - [product design, UX, design agent, software factories, coding agents] - the design agent for software factories: it starts from your customer, puts the answer they came for first, and only ships what a great product team would.
+🐶 **[Pomeranian](https://github.com/yannickYamo/pomeranian)** - [product design, UX, design agent, software factories, coding agents] - gives any agent that builds software the judgment of a great product designer and the craft of a great front-end engineer. It starts from your customer and puts the answer they came for first, on a new product or on one that already exists: it reads a front end in a real browser, fixes the journey, then the look, and only ships what a great product team would. [Watch 20 seconds of it](https://github.com/yannickYamo/pomeranian/blob/main/assets/before-after.mp4).
 
 🧰 **[skills](https://github.com/yannickYamo/skills)** - [AI skills, product strategy, go-to-market, Claude Code] - is a set of AI skills for Claude Code covering product marketing, strategy and go-to-market. You get an agent that does that work the way a senior operator would, from the first run.
 
