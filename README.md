@@ -14,7 +14,7 @@ The throughline: make the technology disappear, and absorb the complexity so the
 
 🚐 **[depot-twin](https://github.com/yannickYamo/depot-twin)** - [machine learning, fleet management, simulation, UI design] - is a digital twin of a robotaxi depot on a real East Oakland parcel that tells you how many vehicles one site's grid connection can carry, what breaks first as the fleet grows, and which charging rules get the most from its power.
 
-⚡ **[MotionSim](https://github.com/yannickYamo/MotionSim)** - [power electronics, motor drives, control, simulation, MCP] - simulates a whole motor drive in one place: any semiconductor manufacturer's transistor from its datasheet, your motor and your load, the losses and the heat, the best control scheme and its C code, with your AI agent working on the same design.
+⚡ **[MotionSim](https://github.com/yannickYamo/MotionSim)** - [power electronics, motor drives, control, simulation, MCP] - The open-source digital lab for power electronics. From idea to PCB, design, simulate and optimize motor drives and power converters with AI-assisted engineering, interactive digital twins and virtual experiments.
 
 🕯️ **[Epitaph](https://github.com/yannickYamo/epitaph)** - [generative art, edge AI, embedded systems, Raspberry Pi] - is an art installation where a language model runs on a small computer that I take away from it piece by piece while it's still thinking, until it dies and a new one is born. You get to watch how much of what a mind says comes from the mind, and how much from the machine shrinking around it.
 
