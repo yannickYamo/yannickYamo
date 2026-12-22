@@ -4,7 +4,7 @@
 
 I've worked on motor control systems, LiDAR traffic intelligence for safety infrastructure, ML for battery analytics, mobile EV charging, grid orchestration for distributed energy, and space awareness for sovereign environments. 
 
-Now building with AI to learn but also share what i learn along the way. 
+Now building with AI to learn and share best practices. 
 
 ## Portfolio
 
