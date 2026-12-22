@@ -1,10 +1,17 @@
 # Yannick Maurice
 
-**I'm a product leader in San Francisco, technical across hardware, software and infrastructure at scale.**
+**I'm a product leader and engineer in San Francisco working across AI, robotics and physical infrastructure.**
 
-I've worked on motor control systems, LiDAR traffic intelligence for safety infrastructure, ML for battery analytics, mobile EV charging, grid orchestration for distributed energy, and space awareness for sovereign environments. 
+I've worked on motor control, LiDAR perception, battery intelligence, electric mobility, distributed energy and space awareness.
 
-Now building with AI to learn and share best practices. 
+Today I build open-source products to investigate some of the hardest questions in applied AI.
+
+- How do we know a new model is better for existing customers?
+- How can an AI agent show the evidence behind its decisions?
+- What happens when a learned system encounters conditions it wasn't prepared for?
+- How do we make sophisticated technology feel effortless to use?
+
+My projects include working software, reproducible experiments, engineering decisions and the results that helped me take the right decisions.
 
 ## Portfolio
 
