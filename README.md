@@ -2,9 +2,9 @@
 
 **I'm a product leader in San Francisco, technical across hardware, software and infrastructure at scale.**
 
-I've worked on motor control systems, LiDAR traffic intelligence for safety infrastructure, ML for battery analytics, mobile EV charging, grid orchestration for distributed energy, and space awareness for sovereign environments. Now it's AI systems for strategic work.
+I've worked on motor control systems, LiDAR traffic intelligence for safety infrastructure, ML for battery analytics, mobile EV charging, grid orchestration for distributed energy, and space awareness for sovereign environments. 
 
-The throughline: make the technology disappear, and absorb the complexity so the person using it doesn't have to.
+Now building with AI to learn but also share what i learn along the way. 
 
 ## Portfolio
 
@@ -30,8 +30,6 @@ The throughline: make the technology disappear, and absorb the complexity so the
 
 ## How I think
 
-Models are getting cheaper at everything objective. What stays scarce is the part that was always hardest to write down: what to emphasize, what to ignore, what feels wrong despite looking reasonable, which technically correct answer you'd never ship.
+Models are getting cheaper at everything you can verify, so the scarce skill is judgment and how to delight your users: knowing what to emphasize, what to ignore, and which technically correct answer you'd never ship. Agents now produce more than anyone can read, and they can't own the outcome. So my job is to define what "done" looks like, encode it in types, lints, and tests wherever I can, and review the evidence instead of every diff. That is how I reach speed and quality. 
 
-Agents now produce more than I can read. They can't own the outcome, and my attention doesn't scale with how many of them I run. My part is deciding what good looks like and checking that the work meets it.
-
-Hardware taught me you can't hide behind iteration. You have to understand a thing all the way down to build it simply.
+Hardware taught me you can't hide behind iteration. You have to understand a thing all the way down to build it simply and focus first on outcomes. 
