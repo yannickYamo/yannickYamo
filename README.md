@@ -12,6 +12,8 @@ The throughline: make the technology disappear, and absorb the complexity so the
 
 🧾 **[receipts](https://github.com/yannickYamo/receipts)** - [AI safety, fact verification, evals, Python] - is a guard for AI agents that research the web: every claim carries a quote from a page that code fetched, or it gets cut. You can repeat what an agent tells you without redoing the research, and every cut is listed with its reason.
 
+🦆 **Aftermath** - [robotics, reinforcement learning, simulation, fleet deployment] - lets you knock a walking robot off balance, rewind the fall, train a controller and decide whether to roll it out across a simulated fleet. In one test, my update finished six more walks out of 80. I kept the old controller. The update had lost seven walks the robot used to finish.
+
 🚐 **[depot-twin](https://github.com/yannickYamo/depot-twin)** - [machine learning, fleet management, simulation, UI design] - is a digital twin of a robotaxi depot on a real East Oakland parcel that tells you how many vehicles one site's grid connection can carry, what breaks first as the fleet grows, and which charging rules get the most from its power.
 
 ⚡ **[MotionSim](https://github.com/yannickYamo/MotionSim)** - [power electronics, motor drives, control, simulation, MCP] - The open-source digital lab for power electronics. From idea to PCB, design, simulate and optimize motor drives and power converters with AI-assisted engineering, interactive digital twins and virtual experiments.
