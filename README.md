@@ -2,9 +2,7 @@
 
 **I’m an engineer and product leader interested in how AI learns, reasons and acts in the world.**
 
-I build AI agents, train robot controllers in simulation and design experiments to catch failures that better average scores can hide.
-
-I came to AI through motor control, LiDAR perception, EV charging, virtual power plants and satellite networks.
+I have worked across motor control, LiDAR perception, EV charging, ML enginering, virtual power plants and satellite networks. Now, like everyone I am exploring building with AI. 
 
 [All projects](#portfolio) · [Engineering guides and templates](ai-product-engineering/README.md) · [Writing on product and growth](https://yannickmaurice.substack.com/)
 
@@ -83,6 +81,6 @@ I came to AI through motor control, LiDAR perception, EV charging, virtual power
 
 ## How I lead product and marketing
 
-I’ve built product teams from scratch, coached product leaders and led launches. I ask the same question in a design review as I do in a sales meeting. **Why would a customer switch?**
+I’ve built product teams from scratch, coached product leaders and led launches. I Think outcomes and user pain points first and develop keen product sense to serve users. 
 
 I write about [finding the first market for a technical product](https://yannickmaurice.substack.com/p/building-a-bullet-proof-b2b-product) and [the early work worth doing by hand](https://yannickmaurice.substack.com/p/do-things-that-dont-scale-a-strategic).
