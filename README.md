@@ -19,7 +19,7 @@ My projects include working software, reproducible experiments, engineering deci
 
 🧾 **[receipts](https://github.com/yannickYamo/receipts)** - [AI safety, fact verification, evals, Python] - is a guard for AI agents that research the web: every claim carries a quote from a page that code fetched, or it gets cut. You can repeat what an agent tells you without redoing the research, and every cut is listed with its reason.
 
-🔁 **[Faultdeck](https://github.com/yannickYamo/faultdeck)** - [AI agents, reliability, evals, fault injection, Node, Python] - tells you whether an AI agent's retry booked the room twice. An agent can't tell a request that never arrived from one whose reply got lost, so Faultdeck joins its trace to the receipts the provider actually stored and holds the release when a request ends with anything but one booking. On 152 test runs it confirmed all 27 double bookings with no false alarm. Never retrying left 18 customers with no booking.
+🔁 **[Faultdeck](https://github.com/yannickYamo/faultdeck)** - [AI agents, reliability, evals, fault injection] - checks whether an AI agent repeated an action it had already completed, such as charging a customer twice after a timeout. It compares what the agent did with what the payment or booking system recorded, and blocks a release that causes duplicates.
 
 🦆 **[Aftermath](https://github.com/yannickYamo/Aftermath)** - [robotics, reinforcement learning, simulation, fleet deployment] - lets you knock a walking robot off balance, rewind the fall, train a controller and decide whether to roll it out across a simulated fleet. In one test, my update finished six more walks out of 80. I kept the old controller. The update had lost seven walks the robot used to finish.
 
