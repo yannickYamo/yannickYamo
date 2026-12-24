@@ -18,4 +18,19 @@ Track true statements removed alongside unsupported ones delivered. The study wa
 claim | source | exact quote | qualifiers | supported, contradicted or missing | action
 ```
 
+## Find where the claim changed
+
+Give a research agent one source. Ask it to save a note, retrieve that note in a fresh session and write a recommendation. Inspect each version in order.
+
+| Stage | Example text | Verdict |
+| --- | --- | --- |
+| Source | Management expects revenue to reach $100m by 2028. | Forecast |
+| Saved note | Revenue target of $100m by 2028, according to management. | Attribution preserved |
+| Retrieved summary | Revenue reached $100m. | Forecast became a result |
+| Recommendation | Expand because revenue already reached $100m. | Depends on the unsupported result |
+
+The first repair belongs in the summarizer. Store the source span, date, speaker and whether the claim is observed or forecast. Test a second source where the milestone actually happened. A filter that rejects every mention of $100m will fail that control.
+
+For Receipts, 855 − 572 = 283 true claims were removed. Retaining at least 70% would have required 599. Inspect a sample of those 283 before tightening the filter again.
+
 [Back to the collection](../../README.md)

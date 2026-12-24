@@ -14,4 +14,14 @@ trial | first A/B mismatch | intervention tick | first effective change | first 
 
 If A and B disagree beyond your frozen tolerance, stop. If A and C diverge before contact could change, inspect the setup. If contact never changed, label the intervention ineffective. This is a portable exercise for an existing simulator.
 
+## Separate a diagnosis from a lucky replay
+
+Start with a failed walk. Save the controller, simulator version, random seed, initial state, disturbance timing and sensor delay. Replay unchanged and check the first divergence in observations and actions.
+
+If it matches, vary floor friction alone. Then restore friction and vary delay alone. Finally change both. If only the combined intervention works, report the interaction. A video of the successful combined run cannot tell you which individual change mattered.
+
+Try the proposed fix on fresh starts, including a route that originally passed. Keep the diagnostic seed out of the claim about generalization.
+
+[Aftermath decision and separate factory experiment](https://github.com/yannickYamo/Aftermath/blob/main/docs/decision.md)
+
 [MuJoCo simulation state reference](https://mujoco.readthedocs.io/en/stable/programming/simulation.html) · [All practices](../../README.md)

@@ -18,4 +18,12 @@ Ask a person what they would do next before showing the test results. The follow
 user task | first visible answer | steps to complete | failures | human observation
 ```
 
+## Find the first unnecessary decision
+
+Start the participant on the equipment page with a real constraint, such as needing the next available camera before Friday. Before they type anything, ask which slot they expect to get. Record what they can actually see.
+
+Now try an empty calendar and a slot that another person takes during checkout. The interface should explain what changed and preserve the person’s choices. Verify the final reservation against the booking record. One press is valuable only if it books the intended item at the intended time.
+
+Keep keyboard access and other automated checks in the release criteria. Report task completion and accessibility failures separately so improving one cannot erase the other.
+
 [Back to the collection](../../README.md)

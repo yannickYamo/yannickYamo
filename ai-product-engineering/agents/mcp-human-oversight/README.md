@@ -18,4 +18,12 @@ Treat stale undo as a conflict. Separate the session contract from numerical cor
 change ID | actor | previous value | proposed value | current value | safe to undo?
 ```
 
+## The value can match while the edit is stale
+
+Start with a simulated setting of 10 at revision 1. The agent writes 12 at revision 2. A person writes 14 and later chooses 12 again at revision 4. Comparing values alone would authorize an undo that destroys a deliberate human choice.
+
+Try this as a proposed acceptance test. Send the expected field revision with Undo and check it atomically when writing. On conflict, show the current value, the proposed restoration and who made the intervening edit. Offer a fresh, explicit change. Verify the audit record shows the conflict and no hidden write.
+
+Measure how often people keep, revise or reject proposed changes. Inspect the reasons before expanding automatic actions. Silence can mean the reviewer never saw the change.
+
 [Back to the collection](../../README.md)

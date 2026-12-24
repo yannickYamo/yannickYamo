@@ -18,4 +18,14 @@ A change in scheduling can alter when a capital commitment is worthwhile. Ask ab
 dispatch policy | served rides | queue delay | energy per trip | peak draw | cost per mile | limiting assumption
 ```
 
+## Would a better forecast change dispatch?
+
+Over 26 weeks of Chicago rides, the trained model’s hour-ahead error was 5.9%. The same hour last week scored 8.6% and a pretrained model scored 5.4%. The forecast-driven schedule reduced energy cost at the planned fleet without adding rides. At 500 vehicles a clock rule bought cheaper energy still.
+
+I’d hold the dispatch policy fixed and swap only the forecast. Then I’d keep the forecast fixed and swap the scheduling rule. Use identical ride days and prices. Compare unserved rides first, then energy spend per served ride. Include the cost of running the prediction service.
+
+If the depot has enough idle charging time, a more accurate prediction may rarely change a charging decision. Test a constrained day separately and count how often the actions actually differ.
+
+[Depot Twin forecast study](https://github.com/yannickYamo/depot-twin/blob/main/docs/ML.md)
+
 [Back to the collection](../../README.md)

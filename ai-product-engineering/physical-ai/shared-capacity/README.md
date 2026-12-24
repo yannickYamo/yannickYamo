@@ -23,4 +23,12 @@ resource | demand | served | served / requested | customers at zero | competing 
 
 The StarThread values describe one simulated allocation. They cannot establish actual Starlink service or household speeds. Check [assumptions](https://github.com/yannickYamo/starthread/blob/main/docs/MODEL.md) before using a model to justify investment.
 
+## Test a different allocation rule
+
+In a toy network, two regions request 90 and 10 units from a shared link with 50 units available. Giving the larger region priority serves 50 and 0. Reserving five units for each before allocating the remainder to the larger region serves 45 and 5. Both deliver 50% of total demand. Only one keeps both regions connected.
+
+Add a third column for the minimum useful allocation. If a service needs six units to function, five units still leave its customer unable to use it. Run the same check for a model endpoint with a deadline. Count responses that arrive in time to help alongside tokens per second.
+
+This exercise changes the allocation policy. Keep it separate from the published France replay.
+
 [Compare a depot constraint](../depot-capacity/README.md) · [All practices](../../README.md)

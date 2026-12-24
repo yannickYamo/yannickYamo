@@ -14,4 +14,12 @@ channel | visitors | first useful outcome | repeat use | week | evidence source 
 
 Compare channels using the same outcome and observation window. Leave unavailable numbers blank. Avoid linking anonymous GitHub traffic to a particular developer. Try this with one of the five browser experiments.
 
+## Define a useful return for this collection
+
+Running the sample CSV proves the script starts. A developer who finds a previously passing task in their own data has used it for a decision. A team that reruns the check on the next release has adopted a practice.
+
+For a voluntary pilot, ask each team to report its first run, first decision and next eligible release date. If eight teams tried the check, five reached another release and three reran it, report 3/5 among eligible teams and three still waiting. These are illustrative counts.
+
+Ask one team that stopped where the process broke. A missing export, a confusing result and a decision nobody owns each suggest a different improvement.
+
 [Underneath interactive experiments](https://yannickyamo.github.io/underneath/) · [All practices](../../README.md)
