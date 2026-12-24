@@ -1,0 +1,6 @@
+id,current,candidate
+morning-route,1,0
+rain,0,1
+night,0,1
+clear,1,1
+crowded,0,0

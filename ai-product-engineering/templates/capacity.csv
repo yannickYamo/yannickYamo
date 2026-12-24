@@ -1,0 +1,3 @@
+scenario,resource,tenant_or_area,window,unit,requested,served,unserved_customers,competing_demand,scheduler,assumptions
+illustrative-alone,shared_link,team_A,1_hour,GB,100,90,0,0,equal_share,synthetic
+illustrative-shared,shared_link,team_A,1_hour,GB,100,45,2,100,equal_share,synthetic
