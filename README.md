@@ -2,7 +2,7 @@
 
 **I’m an engineer and product leader interested in how AI learns, reasons and acts in the world.**
 
-I have worked across motor control, LiDAR perception, EV charging, ML enginering, virtual power plants and satellite networks. Now, like everyone I am exploring building with AI. 
+I’ve worked on motor control, LiDAR perception, EV charging, machine learning, virtual power plants and satellite networks. I’m now exploring how to build and evaluate AI systems.
 
 [All projects](#portfolio) · [Engineering guides and templates](ai-product-engineering/README.md) · [Writing on product and growth](https://yannickmaurice.substack.com/)
 
@@ -18,8 +18,8 @@ I have worked across motor control, LiDAR perception, EV charging, ML enginering
 <td width="50%" valign="top">
 <a href="https://github.com/yannickYamo/Aftermath"><strong>Aftermath</strong></a> · Robotics and policy evaluation<br>
 <a href="https://github.com/yannickYamo/Aftermath"><img width="100%" src="gallery/robot.png" alt="Simulated robot on a factory route"></a>
-<p><strong>Which robots would get worse after an update?</strong></p>
-<p>Across 80 simulated walks, the new controller fixed 13 failures but <strong>broke seven previously successful walks</strong>. I held the release.</p>
+<p><strong>Can the robot still complete its usual routes after an update?</strong></p>
+<p>Across 80 simulated walks, the update helped the robot complete 13 walks it had failed before. I held the release because it also <strong>failed seven walks it used to complete</strong>.</p>
 <a href="ai-product-engineering/evaluations/paired-regression-testing/README.md">Test a policy update</a>
 </td>
 </tr>
@@ -53,17 +53,17 @@ I have worked across motor control, LiDAR perception, EV charging, ML enginering
 
 🧾 **[receipts](https://github.com/yannickYamo/receipts)** - [AI safety, fact verification, evals, Python] - is a guard for AI agents that research the web: every claim carries a quote from a page that code fetched, or it gets cut. You can repeat what an agent tells you without redoing the research, and every cut is listed with its reason.
 
-🐶 **[Pomeranian](https://github.com/yannickYamo/pomeranian)** - [product design, UX, design agent, software factories, coding agents] - gives any agent that builds software the judgment of a great product designer and the craft of a great front-end engineer. It starts from your customer and puts the answer they came for first, on a new product or on one that already exists: it reads a front end in a real browser, fixes the journey, then the look, and only ships what a great product team would. [Watch 20 seconds of it](https://github.com/yannickYamo/pomeranian/blob/main/assets/before-after.mp4).
+🐶 **[Pomeranian](https://github.com/yannickYamo/pomeranian)** - [product design, UX, design agent, software factories, coding agents] - helps coding agents design and test interfaces around the tasks people need to complete. In one experiment, users could see the next available time and book equipment in one click instead of filling out a three-step form. [Watch the 20-second demo](https://github.com/yannickYamo/pomeranian/blob/main/assets/before-after.mp4).
 
 ### Robotics, space and infrastructure
 
-🦆 **[Aftermath](https://github.com/yannickYamo/Aftermath)** - [robotics, reinforcement learning, simulation, fleet deployment] - lets you knock a walking robot off balance, rewind the fall, train a controller and decide whether to roll it out across a simulated fleet. In one test, my update finished six more walks out of 80. I kept the old controller. The update had lost seven walks the robot used to finish.
+🦆 **[Aftermath](https://github.com/yannickYamo/Aftermath)** - [robotics, reinforcement learning, simulation, fleet deployment] - lets you disturb a walking robot in simulation, replay the fall and inspect how the controller responded. You can then train a new controller and compare both versions on the same routes.
 
 🛰️ **[StarThread](https://github.com/yannickYamo/starthread)** - [satellite networks, simulation, orbital mechanics, data visualization] - is a Starlink simulator in your browser. Pick any place on Earth and see whether satellites can reach it, how much of the local demand they can carry, and how stable the connection will be.
 
 🚐 **[depot-twin](https://github.com/yannickYamo/depot-twin)** - [machine learning, fleet management, simulation, UI design] - is a digital twin of a robotaxi depot on a real East Oakland parcel that tells you how many vehicles one site's grid connection can carry, what breaks first as the fleet grows, and which charging rules get the most from its power.
 
-⚡ **[MotionSim](https://github.com/yannickYamo/MotionSim)** - [power electronics, motor drives, control, simulation, MCP] - The open-source digital lab for power electronics. From idea to PCB, design, simulate and optimize motor drives and power converters with AI-assisted engineering, interactive digital twins and virtual experiments.
+⚡ **[MotionSim](https://github.com/yannickYamo/MotionSim)** - [power electronics, motor drives, control, simulation, MCP] - lets engineers compare power transistors, simulate how hot a motor drive gets under load and export the control algorithm as C code.
 
 ### Product and growth
 
@@ -71,7 +71,7 @@ I have worked across motor control, LiDAR perception, EV charging, ML enginering
 
 🔌 **[StratOS MCP](https://github.com/yannickYamo/stratos-mcp)** connects coding agents to decisions a team has already made about buyers, pricing and product bets. The agent can see what changed before it starts building.
 
-🧰 **[skills](https://github.com/yannickYamo/skills)** - [AI skills, product strategy, go-to-market, Claude Code] - is a set of AI skills for Claude Code covering product marketing, strategy and go-to-market. You get an agent that does that work the way a senior operator would, from the first run.
+🧰 **[skills](https://github.com/yannickYamo/skills)** - [AI skills, product strategy, go-to-market, Claude Code] - is a set of AI skills for Claude Code covering product marketing, strategy and go-to-market. Each skill includes the questions and templates I use with product teams.
 
 ### Experiments and education
 
@@ -81,6 +81,6 @@ I have worked across motor control, LiDAR perception, EV charging, ML enginering
 
 ## How I lead product and marketing
 
-I’ve built product teams from scratch, coached product leaders and led launches. I Think outcomes and user pain points first and develop keen product sense to serve users. 
+I’ve built product teams from scratch, coached product leaders and led launches. When a team proposes a feature, I start by asking what problem it solves for users and how we’ll know it helped.
 
 I write about [finding the first market for a technical product](https://yannickmaurice.substack.com/p/building-a-bullet-proof-b2b-product) and [the early work worth doing by hand](https://yannickmaurice.substack.com/p/do-things-that-dont-scale-a-strategic).
