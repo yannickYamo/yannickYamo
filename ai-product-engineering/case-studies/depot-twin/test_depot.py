@@ -74,11 +74,13 @@ class Recorded(unittest.TestCase):
         scores = DATA['errors']['1h']
         self.assertEqual(len(set(DATA['weeks'])), 26)
         self.assertTrue(all(len(row) == 26 for row in scores.values()))
-        self.assertEqual([f'{mean(row):.2%}' for row in scores.values()], ['8.62%', '5.85%', '5.40%'])
+        self.assertEqual([f'{mean(row):.2%}' for row in scores.values()], ['8.62%', '5.85%', '5.40%', '6.18%'])
         self.assertEqual(sum(a < b for a, b in zip(scores['pretrained'], scores['trained_here'])), 23)
-        self.assertIn('23 of 26 weeks', section('03'))
-        self.assertIn('beat trained locally in 23/26', printed(__import__('step3_measure').main))
-        self.assertIn('Chronos-2 averages 5.40%, the local model 5.85% and last week 8.62%', section('03'))
+        self.assertIn('23 wins, 2 losses, 1 tie', section('03'))
+        self.assertIn('23 wins, 2 losses, 1 tie', printed(__import__('step3_measure').main))
+        self.assertEqual(sum(a < b for a,b in zip(scores['trained_here'], scores['average'])), 15)
+        self.assertEqual([w for w,a,b in zip(DATA['weeks'], scores['trained_here'], scores['pretrained']) if a == b], ['2026-08-10'])
+        self.assertEqual(f"{mean(DATA['errors']['24h']['average']):.2%}", '6.78%')
 
     def test_perfect_foresight(self):
         c = DATA['constraints']
@@ -112,22 +114,39 @@ class Recorded(unittest.TestCase):
         self.assertIn(f'Without clock steering the same plan earned ${no_clock[margin]:.2f}, so about $2.90', section('05'))
         self.assertAlmostEqual(plan[margin] - no_clock[margin], 2.90, delta=0.01)
         self.assertAlmostEqual(clock['served'] - 0.99, 0.0003)
-        self.assertIn('clears the floor by three hundredths of a point', section('05'))
+        self.assertIn('Three runs missed the promise', section('05'))
+
+    def test_replays(self):
+        from lab import replays
+        for key in step5_decide.OPTIONS.values():
+            rows = replays(key)
+            self.assertEqual([r['seed'] for r in rows], list(range(401,406)))
+            for metric in ('served','stranded','energy_cost_per_vehicle_day','fares_less_energy_per_vehicle_day'):
+                self.assertAlmostEqual(mean(r[metric] for r in rows), DATA['policies'][key][metric], delta=0.000051)
+        for key,charge in [('fault','27.94%'),('fault_guarded','37.78%')]:
+            rows = replays(key)
+            self.assertEqual([r['seed'] for r in rows], [311,312,313])
+            self.assertAlmostEqual(mean(r['served'] for r in rows), DATA['monitor'][key+'_1000']['served'],delta=0.000051)
+            self.assertEqual(f"{mean(r['ending_soc'] for r in rows):.2%}", charge)
+            self.assertIn(charge, section('06'))
 
     def test_decision(self):
-        for floor, goal, answer in ((99, 'energy', 'clock rule'), (99.03, 'energy', 'clock rule'),
-                                    (99.5, 'energy', 'clock-steered plan'), (99, 'margin', 'clock-steered plan'),
-                                    (99.82, 'energy', 'clock-steered plan'), (100, 'margin', 'clock-steered plan')):
-            self.assertEqual(step5_decide.choose(floor, goal), answer, (floor, goal))
-        saved = {k: dict(v) for k, v in DATA['policies'].items()}
+        from lab import replays, RUNS
+        clock = replays('threshold_steered_waits')
+        self.assertEqual([r['seed'] for r in clock if r['served'] < .99], [403,404,405])
+        self.assertEqual(f"{clock[3]['served']:.2%}",'99.00%')
+        self.assertEqual(step5_decide.choose(98.7,'energy'),'clock rule')
+        for floor in [99,99.03,99.5,99.82,100]:
+            for goal in ('energy','margin'):
+                self.assertEqual(step5_decide.choose(floor,goal),'clock-steered plan')
+        saved = [dict(r) for r in RUNS]
         try:
-            DATA['policies']['threshold_steered_waits']['stranded'] = 0.01
-            self.assertEqual(step5_decide.choose(99, 'energy'), 'clock-steered plan')
-            for row in DATA['policies'].values():
-                row['served'] = 0.9
-            self.assertEqual(step5_decide.choose(99, 'energy'), 'hold')
+            clock[0]['stranded'] = 1
+            self.assertFalse(step5_decide.qualifies('threshold_steered_waits',98))
+            RUNS.clear()
+            self.assertEqual(step5_decide.choose(99,'energy'),'hold')
         finally:
-            DATA['policies'].update(saved)
+            RUNS[:] = saved
 
     def test_the_switch_did_the_damage(self):
         m, rows = DATA['monitor'], step6_monitor.recorded('1000')
@@ -156,6 +175,7 @@ class SmallDepot(unittest.TestCase):
         for power in (100, 250):
             for concert in (False, True):
                 for run in depot.compare(power, concert).values():
+                    self.assertEqual(run['start_charge']+run['charged'],run['served']+run['end_charge'])
                     self.assertEqual(len(run['hours']), 168)
                     self.assertLessEqual(run['charged'], power * 168)
                     for asked, served, road, charging, waiting in run['hours']:
@@ -186,6 +206,7 @@ class SmallDepot(unittest.TestCase):
             a, b = runs['last week'], runs['perfect']
             self.assertEqual(table_row('04', label), [f'{depot.share(a):.2%}', f'{depot.share(b):.2%}', f'{depot.in_control(b):.0%}'])
             self.assertEqual(f'{depot.in_control(a):.0%}', f'{depot.in_control(b):.0%}')
+        self.assertEqual(b['served'],sum(min(h[0],300) for h in b['hours']))
         self.assertEqual(round(depot.parked(depot.simulate(100, 'perfect'))), 50)
         self.assertIn('about 50 of the 100 cars', section('04'))
 
@@ -203,14 +224,14 @@ class SmallDepot(unittest.TestCase):
         change = {p: depot.share(depot.simulate(p, 'broken', fallback=True)) - depot.share(depot.simulate(p, 'broken')) for p in (180, 200, 250)}
         self.assertLess(change[180], 0)
         self.assertGreater(change[200], 0)
-        self.assertIn('around 200 rides of charge an hour', section('06'))
+        self.assertIn('At 200, the switch takes seven days', section('06'))
         ahead = [depot.payback(depot.simulate(p, 'broken'), depot.simulate(p, 'broken', fallback=True)) for p in (100, 130, 250)]
         self.assertEqual(ahead, [None, None, 4])
         keep, switch = [depot.simulate(250, 'broken', fallback=f) for f in (False, True)]
         gap = [sum(b[1]-a[1] for a,b in zip(keep['hours'][:h], switch['hours'][:h])) for h in (72,96)]
         self.assertEqual(gap, [-28,80])
         self.assertEqual(depot.payback(depot.simulate(200, 'broken'), depot.simulate(200, 'broken', fallback=True)), 7)
-        self.assertIn('At 200, it takes seven days to catch up', section('06'))
+        self.assertEqual(depot.simulate(100,'broken',fallback=True)['end_charge']-depot.simulate(100,'broken')['end_charge'], 279)
         self.assertIn('28 rides behind after three days and 80 ahead after four', section('06'))
         served = lambda *days: {'hours': [[0, n / 24] for n in days for _ in range(24)]}
         self.assertEqual(depot.payback(served(48, 48, 48), served(24, 72, 96)), 3)

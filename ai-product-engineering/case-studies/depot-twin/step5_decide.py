@@ -1,15 +1,20 @@
 """Choose a policy after setting a service floor."""
 import argparse
-from lab import DATA
+from lab import DATA, replays
 
 OPTIONS = {'plain rule': 'threshold', 'clock rule': 'threshold_steered_waits', 'price-aware plan': 'plan_with_prices',
            'clock-steered plan': 'plan_clock_only'}
 
 
+def qualifies(key, minimum):
+    rows = replays(key)
+    return (sorted(r['seed'] for r in rows) == list(range(401, 406))
+            and all(r['served'] * 100 >= minimum and r['stranded'] == 0 for r in rows))
+
+
 def choose(minimum, goal):
     feasible = {name: DATA['policies'][key] for name, key in OPTIONS.items()
-                if DATA['policies'][key]['served'] * 100 >= minimum
-                and DATA['policies'][key]['stranded'] == 0}
+                if qualifies(key, minimum)}
     if not feasible:
         return 'hold'
     if goal == 'energy':
@@ -25,7 +30,9 @@ def main(minimum=99, goal='energy'):
         row = DATA['policies'][key]
         print(f"    {name:20} {row['served']:.2%} served | energy ${row['energy_cost_per_vehicle_day']:.2f}"
               f" | fares less energy ${row['fares_less_energy_per_vehicle_day']:.2f} per vehicle-day")
-    print(f'    Floor {minimum}% | goal {goal} | best recorded value: {choose(minimum, goal)}')
+        print('      ', ' '.join(f"{r['seed']} {r['served']:.3%}" for r in replays(key)),
+              'eligible' if qualifies(key, minimum) else 'excluded')
+    print(f'    Floor {minimum}% | goal {goal} | best eligible plan across all five runs: {choose(minimum, goal)}')
 
 
 if __name__ == '__main__':

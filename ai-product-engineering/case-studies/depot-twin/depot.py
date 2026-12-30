@@ -43,6 +43,8 @@ def simulate(power=100, kind='last week', planner=True, fallback=False, concert=
         day, hour = divmod(t, 24)
         asked, expected = requests(day, hour, concert), predict(kind, day, hour, concert)
 
+        if t == WARMUP * 24:
+            out["start_charge"] = sum(battery)
         # 1. Cars that are nearly empty come in first.
         forced = [c for c in range(CARS) if c not in depot and battery[c] < LOW]
         depot += forced
@@ -101,6 +103,7 @@ def simulate(power=100, kind='last week', planner=True, fallback=False, concert=
         out['forced'] += len(forced)
         out['charged'] += power - left
         out['hours'].append([asked, asked - waiting, len(road), charging, waiting_cars])
+    out["end_charge"] = sum(battery)
     return out
 
 
@@ -144,7 +147,8 @@ def main(power=100, concert=False, show=tuple(ARMS)):
     for name in show:
         run = simulate(power, concert=concert, **ARMS[name])
         calls = f" | planner made {in_control(run):4.0%} of charging calls" if name in ('last week', 'perfect', 'broken') else ''
-        print(f'      {name:18} {share(run):7.2%} served | {parked(run):4.1f} cars waiting for power{calls}')
+        label = 'exact current hour' if name == 'perfect' else name
+        print(f'      {label:18} {share(run):7.2%} served | {parked(run):4.1f} cars waiting for power{calls}')
 
 
 if __name__ == '__main__':

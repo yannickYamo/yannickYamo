@@ -12,13 +12,14 @@ def chart():
         y = 270 - 9 * tick
         svg.append(f'<path d="M70 {y}H720" stroke="#395266"/><text x="24" y="{y+5}">{tick}%</text>')
     for name, label, color, dash, x in [('last_week','Last week','#ffbd73','8 4',28),
-                                         ('trained_here','Locally trained','#75baff','3 3',220),
-                                         ('pretrained','Chronos-2','#57edd0','none',453)]:
+                                         ('average','8 weeks','#dcadff','9 3 2 3',207),
+                                         ('trained_here','XGBoost','#75baff','3 3',382),
+                                         ('pretrained','Chronos-2','#57edd0','none',563)]:
         values = DATA['errors']['1h'][name]
         points = ' '.join(f'{70+i*26},{270-v*900:.2f}' for i,v in enumerate(values))
         svg.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="3" stroke-dasharray="{dash}"/>')
         svg.append(f'<path d="M{x} 63h30" stroke="{color}" stroke-width="3" stroke-dasharray="{dash}"/>')
-        svg.append(f'<text x="{x+38}" y="69" fill="{color}">{label} {sum(values)/len(values):.2%}</text>')
+        svg.append(f'<text x="{x+35}" y="69" font-size="14" fill="{color}">{label} {sum(values)/len(values):.2%}</text>')
     return ''.join(svg) + '<text x="70" y="300">Mar 2, 2026</text><text x="720" y="300" text-anchor="end">Aug 24, 2026</text></g></svg>\n'
 
 

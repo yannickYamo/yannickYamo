@@ -1,0 +1,198 @@
+[
+  {
+    "arm": "threshold_steered_waits",
+    "seed": 401,
+    "served": 0.991100715284293,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 14.619874129543328,
+    "fares_less_energy_per_vehicle_day": 494.6655225164195
+  },
+  {
+    "arm": "threshold_steered_waits",
+    "seed": 402,
+    "served": 0.9937827047707467,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 14.732704425054333,
+    "fares_less_energy_per_vehicle_day": 496.33897880475934
+  },
+  {
+    "arm": "threshold_steered_waits",
+    "seed": 403,
+    "served": 0.9889480359705212,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 14.621887638648658,
+    "fares_less_energy_per_vehicle_day": 493.6352262743948
+  },
+  {
+    "arm": "threshold_steered_waits",
+    "seed": 404,
+    "served": 0.9899623827255537,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 14.579975287109447,
+    "fares_less_energy_per_vehicle_day": 494.3265417315242
+  },
+  {
+    "arm": "threshold_steered_waits",
+    "seed": 405,
+    "served": 0.9878075071946606,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 14.622446037660977,
+    "fares_less_energy_per_vehicle_day": 493.05962203687324
+  },
+  {
+    "arm": "threshold",
+    "seed": 401,
+    "served": 0.9975538391017321,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 18.879002426206473,
+    "fares_less_energy_per_vehicle_day": 493.7223858967749
+  },
+  {
+    "arm": "threshold",
+    "seed": 402,
+    "served": 0.9968756569491306,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 18.84091502966108,
+    "fares_less_energy_per_vehicle_day": 493.82137776537
+  },
+  {
+    "arm": "threshold",
+    "seed": 403,
+    "served": 0.9982181313699782,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 18.786177655422744,
+    "fares_less_energy_per_vehicle_day": 494.23518246880093
+  },
+  {
+    "arm": "threshold",
+    "seed": 404,
+    "served": 0.9993529029440061,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 18.753855288567788,
+    "fares_less_energy_per_vehicle_day": 494.98001377975527
+  },
+  {
+    "arm": "threshold",
+    "seed": 405,
+    "served": 0.9990824338916938,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 18.924258453302908,
+    "fares_less_energy_per_vehicle_day": 494.55253993179036
+  },
+  {
+    "arm": "plan_clock_only",
+    "seed": 401,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.187743113530907,
+    "fares_less_energy_per_vehicle_day": 497.67062545789764
+  },
+  {
+    "arm": "plan_clock_only",
+    "seed": 402,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.3660441627731,
+    "fares_less_energy_per_vehicle_day": 497.90300155151266
+  },
+  {
+    "arm": "plan_clock_only",
+    "seed": 403,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.186335991087372,
+    "fares_less_energy_per_vehicle_day": 497.7507925803412
+  },
+  {
+    "arm": "plan_clock_only",
+    "seed": 404,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.150759900268785,
+    "fares_less_energy_per_vehicle_day": 497.9157600997313
+  },
+  {
+    "arm": "plan_clock_only",
+    "seed": 405,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.220655836618022,
+    "fares_less_energy_per_vehicle_day": 497.727724163382
+  },
+  {
+    "arm": "plan_with_prices",
+    "seed": 401,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.216228449499866,
+    "fares_less_energy_per_vehicle_day": 497.64214012192866
+  },
+  {
+    "arm": "plan_with_prices",
+    "seed": 402,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.407998343953732,
+    "fares_less_energy_per_vehicle_day": 497.861047370332
+  },
+  {
+    "arm": "plan_with_prices",
+    "seed": 403,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.22139476793189,
+    "fares_less_energy_per_vehicle_day": 497.71573380349673
+  },
+  {
+    "arm": "plan_with_prices",
+    "seed": 404,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.23187347983822,
+    "fares_less_energy_per_vehicle_day": 497.83464652016175
+  },
+  {
+    "arm": "plan_with_prices",
+    "seed": 405,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.218794972714424,
+    "fares_less_energy_per_vehicle_day": 497.7295850272856
+  },
+  {
+    "arm": "fault",
+    "seed": 311,
+    "served": 0.8877228959767174,
+    "ending_soc": 0.2792495478680238
+  },
+  {
+    "arm": "fault",
+    "seed": 312,
+    "served": 0.8858848834422932,
+    "ending_soc": 0.2791858767059508
+  },
+  {
+    "arm": "fault",
+    "seed": 313,
+    "served": 0.887100043373924,
+    "ending_soc": 0.27969314944821355
+  },
+  {
+    "arm": "fault_guarded",
+    "seed": 311,
+    "served": 0.8756025999901653,
+    "ending_soc": 0.3780794278159482
+  },
+  {
+    "arm": "fault_guarded",
+    "seed": 312,
+    "served": 0.8738662887434009,
+    "ending_soc": 0.37750846217740064
+  },
+  {
+    "arm": "fault_guarded",
+    "seed": 313,
+    "served": 0.8750409476382808,
+    "ending_soc": 0.37787844152607436
+  }
+]

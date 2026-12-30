@@ -46,7 +46,7 @@ If I send a robotaxi back to charge now, will someone need it in ten minutes? I 
 
 [Download the interactive lab](https://github.com/yannickYamo/yannickYamo/raw/refs/heads/main/ai-product-engineering/case-studies/depot-twin/lab.html) and open the HTML file in your browser. Run a 100-car depot, add a Friday night concert and see how many people get a ride. Then break the forecast and decide whether to let a backup rule take over.
 
-[![Compare last week’s forecast, a locally trained model and Chronos-2 over 26 weeks in Chicago.](case-studies/depot-twin/forecast.svg)](case-studies/depot-twin/README.md)
+[![Compare last week, an adjusted eight-week average, XGBoost and Chronos-2 over 26 weeks in Chicago.](case-studies/depot-twin/forecast.svg)](case-studies/depot-twin/README.md)
 
 Prefer Python? From the repository root, run all six experiments offline with Python 3.10 or later.
 
@@ -60,9 +60,10 @@ python3 ai-product-engineering/case-studies/depot-twin/run.py
 
 | What I wanted to know | What I found | Try it |
 | --- | --- | --- |
-| Which forecast won? | Chronos-2 beat the local model in 23 of 26 Chicago weeks at one hour ahead. I haven’t tested it in the depot. | [Compare weeks](case-studies/depot-twin/step3_measure.py) |
+| Which forecast won? | One hour ahead in Chicago, Chronos-2 had 23 wins, two losses and one tie against XGBoost. I haven’t tested it in the depot. | [Compare weeks](case-studies/depot-twin/step3_measure.py) |
 | Could a perfect forecast help? | In a separate power-limited simulation, all four forecasts served 87.72% of requests. | [Change the charging power](case-studies/depot-twin/depot.py) |
-| Did the fallback help? | At 1,000 cars, switching cost 121 rides per 10,000 requests. | [Replay the fault](case-studies/depot-twin/step6_monitor.py) |
+| Did the cheapest rule meet the 99% target? | It averaged 99.03% but missed the target in three of five runs of the same week. | [Check each run](case-studies/depot-twin/step5_decide.py) |
+| Did the fallback help? | At 1,000 cars, switching cost 121 rides per 10,000 over seven days. The fleet ended with more charge. | [Replay the fault](case-studies/depot-twin/step6_monitor.py) |
 | What would I pilot? | Alert the operator and test the backup in parallel. Automatic switching stays off. | [Read the lesson](case-studies/depot-twin/README.md) |
 
 ## More experiments

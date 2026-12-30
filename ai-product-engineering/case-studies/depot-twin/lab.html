@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Depot Twin · Six experiments</title><style>img{width:100%;max-width:720px;height:auto}h2{scroll-margin-top:1em}body{font:17px/1.6 system-ui;color:#202f40;max-width:900px;margin:auto;padding:4vw}h1,h2{line-height:1.18;letter-spacing:-.03em}h3{line-height:1.25;margin-top:1.8em}h2{border-top:1px solid #dce4ea;padding-top:1em;margin-top:2em}a,summary{color:#0364af}summary{cursor:pointer}details{padding:.6em}pre{padding:1em;background:#f2f6fa;overflow:auto;font-size:14px}td,th{padding:9px;border:1px solid #dce4ea}td a{white-space:nowrap}table{border-collapse:collapse;width:100%;display:block;overflow:auto}small{color:#116951;font-weight:700}code{font-size:.9em}body{max-width:790px;overflow-wrap:anywhere}h1{font-size:clamp(1.85rem,5vw,2.55rem)}img{display:block;margin:1.6rem auto}th{background:#edf4fa;text-align:left}td,th{vertical-align:top}tr:nth-child(even){background:#f8fafc}pre{border-left:4px solid #147d73}pre code{font-size:1em}details:target{border:2px solid #147d73}a:focus-visible,summary:focus-visible{outline:3px solid #147d73} @media(max-width:540px){body{font-size:16px}td,th{padding:6px;font-size:14px}td a{white-space:normal}pre{white-space:pre-wrap}img{margin:1em auto}}</style><small>AI PRODUCT ENGINEERING / 02 &nbsp; · &nbsp; DEPOT TWIN</small><h1>Would a better forecast get more riders home?</h1>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Depot Twin · Six experiments</title><style>img{width:100%;max-width:720px;height:auto}h2{scroll-margin-top:1em}body{font:17px/1.6 system-ui;color:#202f40;max-width:900px;margin:auto;padding:4vw}h1,h2{line-height:1.18;letter-spacing:-.03em}h3{line-height:1.25;margin-top:1.8em}h2{border-top:1px solid #dce4ea;padding-top:1em;margin-top:2em}a,summary{color:#0364af}summary{cursor:pointer}details{padding:.6em}details:not([id]){background:#f1f7fa;border-radius:10px;margin:1em 0}details:not([id]) summary{font-weight:600}pre{padding:1em;background:#f2f6fa;overflow:auto;font-size:14px}td,th{padding:9px;border:1px solid #dce4ea}td a{white-space:nowrap}table{border-collapse:collapse;width:100%;display:block;overflow:auto}small{color:#116951;font-weight:700}code{font-size:.9em}body{max-width:790px;overflow-wrap:anywhere}h1{font-size:clamp(1.85rem,5vw,2.55rem)}img{display:block;margin:1.6rem auto}th{background:#edf4fa;text-align:left}td,th{vertical-align:top}tr:nth-child(even){background:#f8fafc}pre{border-left:4px solid #147d73}pre code{font-size:1em}details:target{border:2px solid #147d73}a:focus-visible,summary:focus-visible{outline:3px solid #147d73} @media(max-width:540px){body{font-size:16px}td,th{padding:6px;font-size:14px}td a{white-space:normal}pre{white-space:pre-wrap}img{margin:1em auto}}</style><small>AI PRODUCT ENGINEERING / 02 &nbsp; · &nbsp; DEPOT TWIN</small><h1>Would a better forecast get more riders home?</h1>
 <p>If I send a robotaxi back to charge now, will someone need it in ten minutes?</p>
-<p>I built <a href="https://github.com/yannickYamo/depot-twin">Depot Twin</a> to see how that decision plays out across a fleet. I figured that if I could predict demand more accurately, I could pick better times to charge. So I gave the planner a ridiculous advantage. I let it see tomorrow’s ride requests.</p>
+<p>I built <a href="https://github.com/yannickYamo/depot-twin">Depot Twin</a> to see how that decision plays out across a fleet. I figured that if I could predict demand more accurately, I could pick better times to charge. So I gave the planner a ridiculous advantage. I gave it the actual demand for each hour in its planning window.</p>
 <p>You’ll run a 100-car depot, throw a Friday night concert and decide when to bring the cars in. At the end, you can use five questions from the experiment to review your own product.</p>
 <p>First, try beating last week’s forecast.</p>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgNDUyIiB3aWR0aD0iNzYwIiBoZWlnaHQ9IjQ1MiI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgcng9IjE0IiBmaWxsPSIjMTAyNzNjIi8+PGcgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIj48dGV4dCB4PSIyNCIgeT0iMzQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjIyIj5DYW4geW91IGNhbGwgd2VlayBmb3VyPyAgIC8gICByaWRlIHJlcXVlc3RzPC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSIxMTYiPkhvdXIgMTwvdGV4dD48dGV4dCB4PSIyNCIgeT0iMTc0Ij5Ib3VyIDI8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjIzMiI+SG91ciAzPC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSIyOTAiPkhvdXIgNDwvdGV4dD48dGV4dCB4PSIyNCIgeT0iMzQ4Ij5Ib3VyIDU8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjQwNiI+SG91ciA2PC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSI2NiIgZmlsbD0iI2ZmYmQ3MyI+4pagIFdlZWsgdHdvPC90ZXh0PjxyZWN0IHg9IjIyNSIgeT0iOTAiIHdpZHRoPSIxMTEuMzgiIGhlaWdodD0iMTMiIHJ4PSI0IiBmaWxsPSIjZmZiZDczIi8+PHRleHQgeD0iNzMwIiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSIxMDMiIGZpbGw9IiNmZmJkNzMiPjQ0PC90ZXh0PjxyZWN0IHg9IjIyNSIgeT0iMTQ4IiB3aWR0aD0iMTY3LjA2IiBoZWlnaHQ9IjEzIiByeD0iNCIgZmlsbD0iI2ZmYmQ3MyIvPjx0ZXh0IHg9IjczMCIgdGV4dC1hbmNob3I9ImVuZCIgeT0iMTYxIiBmaWxsPSIjZmZiZDczIj42NjwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjIwNiIgd2lkdGg9IjI3OC40NCIgaGVpZ2h0PSIxMyIgcng9IjQiIGZpbGw9IiNmZmJkNzMiLz48dGV4dCB4PSI3MzAiIHRleHQtYW5jaG9yPSJlbmQiIHk9IjIxOSIgZmlsbD0iI2ZmYmQ3MyI+MTEwPC90ZXh0PjxyZWN0IHg9IjIyNSIgeT0iMjY0IiB3aWR0aD0iMzM0LjEyIiBoZWlnaHQ9IjEzIiByeD0iNCIgZmlsbD0iI2ZmYmQ3MyIvPjx0ZXh0IHg9IjczMCIgdGV4dC1hbmNob3I9ImVuZCIgeT0iMjc3IiBmaWxsPSIjZmZiZDczIj4xMzI8L3RleHQ+PHJlY3QgeD0iMjI1IiB5PSIzMjIiIHdpZHRoPSIyMjIuNzUiIGhlaWdodD0iMTMiIHJ4PSI0IiBmaWxsPSIjZmZiZDczIi8+PHRleHQgeD0iNzMwIiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSIzMzUiIGZpbGw9IiNmZmJkNzMiPjg4PC90ZXh0PjxyZWN0IHg9IjIyNSIgeT0iMzgwIiB3aWR0aD0iMTM5LjIyIiBoZWlnaHQ9IjEzIiByeD0iNCIgZmlsbD0iI2ZmYmQ3MyIvPjx0ZXh0IHg9IjczMCIgdGV4dC1hbmNob3I9ImVuZCIgeT0iMzkzIiBmaWxsPSIjZmZiZDczIj41NTwvdGV4dD48dGV4dCB4PSIzMjQiIHk9IjY2IiBmaWxsPSIjNTdlZGQwIj7ilqAgV2VlayB0aHJlZTwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjExMiIgd2lkdGg9IjEyMS41IiBoZWlnaHQ9IjEzIiByeD0iNCIgZmlsbD0iIzU3ZWRkMCIvPjx0ZXh0IHg9IjczMCIgdGV4dC1hbmNob3I9ImVuZCIgeT0iMTI1IiBmaWxsPSIjNTdlZGQwIj40ODwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjE3MCIgd2lkdGg9IjE4NC43OCIgaGVpZ2h0PSIxMyIgcng9IjQiIGZpbGw9IiM1N2VkZDAiLz48dGV4dCB4PSI3MzAiIHRleHQtYW5jaG9yPSJlbmQiIHk9IjE4MyIgZmlsbD0iIzU3ZWRkMCI+NzM8L3RleHQ+PHJlY3QgeD0iMjI1IiB5PSIyMjgiIHdpZHRoPSIzMDYuMjgiIGhlaWdodD0iMTMiIHJ4PSI0IiBmaWxsPSIjNTdlZGQwIi8+PHRleHQgeD0iNzMwIiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSIyNDEiIGZpbGw9IiM1N2VkZDAiPjEyMTwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjI4NiIgd2lkdGg9IjM2Ny4wMyIgaGVpZ2h0PSIxMyIgcng9IjQiIGZpbGw9IiM1N2VkZDAiLz48dGV4dCB4PSI3MzAiIHRleHQtYW5jaG9yPSJlbmQiIHk9IjI5OSIgZmlsbD0iIzU3ZWRkMCI+MTQ1PC90ZXh0PjxyZWN0IHg9IjIyNSIgeT0iMzQ0IiB3aWR0aD0iMjQ1LjUzIiBoZWlnaHQ9IjEzIiByeD0iNCIgZmlsbD0iIzU3ZWRkMCIvPjx0ZXh0IHg9IjczMCIgdGV4dC1hbmNob3I9ImVuZCIgeT0iMzU3IiBmaWxsPSIjNTdlZGQwIj45NzwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjQwMiIgd2lkdGg9IjE1NC40MSIgaGVpZ2h0PSIxMyIgcng9IjQiIGZpbGw9IiM1N2VkZDAiLz48dGV4dCB4PSI3MzAiIHRleHQtYW5jaG9yPSJlbmQiIHk9IjQxNSIgZmlsbD0iIzU3ZWRkMCI+NjE8L3RleHQ+PC9nPjwvc3ZnPgo=" alt="Ride requests for six hours in weeks two and three. Each hour grows by about a tenth." /></p>
@@ -71,20 +71,55 @@ python3 step2_break.py --drop 30
 <p>I added up the absolute misses and divided by the rides requested in those hours. That’s weighted absolute percentage error (WAPE). A lower score tells me the forecast got closer. I still don’t know whether a single extra rider got a car.</p>
 <p><strong>For your product.</strong> Find the cases where someone acts on the output and score those on their own. A good average can hide the refund requests your assistant gets wrong.</p>
 <h2 id="03--does-the-lead-hold-up-over-26-weeks">03 · Does the lead hold up over 26 weeks?</h2>
-<p>Run <code>python3 step3_measure.py</code>. Pick a week where the green line crosses above the blue one. How often would you have picked a different model if that were your only test?</p>
-<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNzYwIDMyMCI+PHJlY3Qgd2lkdGg9Ijc2MCIgaGVpZ2h0PSIzMjAiIHJ4PSIxNCIgZmlsbD0iIzEwMjczYyIvPjxnIGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucyxzYW5zLXNlcmlmIiBmaWxsPSIjZjJmN2ZjIj48dGV4dCB4PSIyNiIgeT0iMzUiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSJib2xkIj5DaGljYWdvIMK3IE9uZS1ob3VyIGZvcmVjYXN0IGVycm9yIG92ZXIgMjYgd2Vla3M8L3RleHQ+PHBhdGggZD0iTTcwIDI3MEg3MjAiIHN0cm9rZT0iIzM5NTI2NiIvPjx0ZXh0IHg9IjI0IiB5PSIyNzUiPjAlPC90ZXh0PjxwYXRoIGQ9Ik03MCAyMjVINzIwIiBzdHJva2U9IiMzOTUyNjYiLz48dGV4dCB4PSIyNCIgeT0iMjMwIj41JTwvdGV4dD48cGF0aCBkPSJNNzAgMTgwSDcyMCIgc3Ryb2tlPSIjMzk1MjY2Ii8+PHRleHQgeD0iMjQiIHk9IjE4NSI+MTAlPC90ZXh0PjxwYXRoIGQ9Ik03MCAxMzVINzIwIiBzdHJva2U9IiMzOTUyNjYiLz48dGV4dCB4PSIyNCIgeT0iMTQwIj4xNSU8L3RleHQ+PHBhdGggZD0iTTcwIDkwSDcyMCIgc3Ryb2tlPSIjMzk1MjY2Ii8+PHRleHQgeD0iMjQiIHk9Ijk1Ij4yMCU8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNzAsMjE2LjAwIDk2LDE2NC44OCAxMjIsMTE2LjM3IDE0OCwxODEuOTggMTc0LDE5My4xNCAyMDAsMjA2LjM3IDIyNiwyMTMuMTIgMjUyLDIxMS4wNSAyNzgsMjExLjY4IDMwNCwxOTAuMjYgMzMwLDE5NC4yMiAzNTYsMTk4LjU0IDM4MiwxNzIuMzUgNDA4LDE4MC40NSA0MzQsMTk2LjExIDQ2MCwyMDAuNTIgNDg2LDE5OS44OSA1MTIsMTc4LjY1IDUzOCwxNjMuMjYgNTY0LDE4MC4zNiA1OTAsMjEzLjc1IDYxNiwyMDEuNjkgNjQyLDE5MC40NCA2NjgsMjA4LjYyIDY5NCwyMDguODkgNzIwLDIwOS42MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiZDczIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNCIvPjxwYXRoIGQ9Ik0yOCA2M2gzMCIgc3Ryb2tlPSIjZmZiZDczIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNCIvPjx0ZXh0IHg9IjY2IiB5PSI2OSIgZmlsbD0iI2ZmYmQ3MyI+TGFzdCB3ZWVrIDguNjIlPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjcwLDIyMi41NyA5NiwyMTEuNTkgMTIyLDIwNS4wMiAxNDgsMjIwLjk1IDE3NCwyMTkuMTUgMjAwLDIyMy45MiAyMjYsMjE5Ljg3IDI1MiwyMjEuMTMgMjc4LDIyMC43NyAzMDQsMjE3LjUzIDMzMCwyMjUuNTQgMzU2LDIxNS45MSAzODIsMjEzLjkzIDQwOCwyMTEuMTQgNDM0LDIxNS4xMCA0NjAsMjE4LjA3IDQ4NiwyMTkuNDIgNTEyLDE5OC45MCA1MzgsMjA4LjcxIDU2NCwyMTcuNDQgNTkwLDIyOC4wNiA2MTYsMjE0LjIwIDY0MiwyMTguMDcgNjY4LDIyMi4yMSA2OTQsMjIwLjQxIDcyMCwyMjEuNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc1YmFmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiLz48cGF0aCBkPSJNMjIwIDYzaDMwIiBzdHJva2U9IiM3NWJhZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIi8+PHRleHQgeD0iMjU4IiB5PSI2OSIgZmlsbD0iIzc1YmFmZiI+TG9jYWxseSB0cmFpbmVkIDUuODUlPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjcwLDIyNS44MSA5NiwyMDUuNzQgMTIyLDIxNC41NiAxNDgsMjE5LjE1IDE3NCwyMjAuNTAgMjAwLDIzMC40OSAyMjYsMjI1LjI3IDI1MiwyMjYuMTcgMjc4LDIyNy4xNiAzMDQsMjIzLjExIDMzMCwyMjYuMzUgMzU2LDIxOS42OSAzODIsMjE4LjcwIDQwOCwyMjEuNDAgNDM0LDIxNS45MSA0NjAsMjE4LjcwIDQ4NiwyMjcuNjEgNTEyLDIwMy42NyA1MzgsMjE3LjgwIDU2NCwyMjUuODEgNTkwLDIzMS40OCA2MTYsMjE2LjgxIDY0MiwyMjMuMDIgNjY4LDIyMi4yMSA2OTQsMjI0LjAxIDcyMCwyMjUuMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU3ZWRkMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSJub25lIi8+PHBhdGggZD0iTTQ1MyA2M2gzMCIgc3Ryb2tlPSIjNTdlZGQwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9Im5vbmUiLz48dGV4dCB4PSI0OTEiIHk9IjY5IiBmaWxsPSIjNTdlZGQwIj5DaHJvbm9zLTIgNS40MCU8L3RleHQ+PHRleHQgeD0iNzAiIHk9IjMwMCI+TWFyIDIsIDIwMjY8L3RleHQ+PHRleHQgeD0iNzIwIiB5PSIzMDAiIHRleHQtYW5jaG9yPSJlbmQiPkF1ZyAyNCwgMjAyNjwvdGV4dD48L2c+PC9zdmc+Cg==" alt="Weekly Chicago errors at one hour ahead. Chronos-2 averages 5.40%, the local model 5.85% and last week 8.62%." /></p>
-<p>In the <a href="https://github.com/yannickYamo/depot-twin/blob/41733ef4e147de7212be0e7d0497c0357da87569/docs/ML.md">Chicago backtest</a>, I retrained the local model each week using only earlier observations. I used Chronos-2, a pretrained forecasting model, as it came. At one hour ahead, Chronos-2 beat the local model in 23 of 26 weeks. Test on one of the other three and you’d have picked the wrong model.</p>
-<p>Could Chronos-2 have seen the answers? New York taxi records are in its public training data, so I’m showing you Chicago. The test weeks run from March to August 2026 and most likely came after the model was trained. I can’t rule out that it learned from earlier Chicago data. The New York results point the same way with less certainty. On 18 weeks I hadn’t looked at before, the ride-hail lead was small enough to be chance.</p>
-<p>I’d try Chronos-2 in the depot next. I haven’t run it there yet.</p>
+<p>Run <code>python3 step3_measure.py</code>. I started with last week’s rides. Then I tried a harder test. What if I just averaged the same hour over eight weeks and adjusted for demand in the past 24 hours?</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNzYwIDMyMCI+PHJlY3Qgd2lkdGg9Ijc2MCIgaGVpZ2h0PSIzMjAiIHJ4PSIxNCIgZmlsbD0iIzEwMjczYyIvPjxnIGZvbnQtZmFtaWx5PSJEZWphVnUgU2FucyxzYW5zLXNlcmlmIiBmaWxsPSIjZjJmN2ZjIj48dGV4dCB4PSIyNiIgeT0iMzUiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSJib2xkIj5DaGljYWdvIMK3IE9uZS1ob3VyIGZvcmVjYXN0IGVycm9yIG92ZXIgMjYgd2Vla3M8L3RleHQ+PHBhdGggZD0iTTcwIDI3MEg3MjAiIHN0cm9rZT0iIzM5NTI2NiIvPjx0ZXh0IHg9IjI0IiB5PSIyNzUiPjAlPC90ZXh0PjxwYXRoIGQ9Ik03MCAyMjVINzIwIiBzdHJva2U9IiMzOTUyNjYiLz48dGV4dCB4PSIyNCIgeT0iMjMwIj41JTwvdGV4dD48cGF0aCBkPSJNNzAgMTgwSDcyMCIgc3Ryb2tlPSIjMzk1MjY2Ii8+PHRleHQgeD0iMjQiIHk9IjE4NSI+MTAlPC90ZXh0PjxwYXRoIGQ9Ik03MCAxMzVINzIwIiBzdHJva2U9IiMzOTUyNjYiLz48dGV4dCB4PSIyNCIgeT0iMTQwIj4xNSU8L3RleHQ+PHBhdGggZD0iTTcwIDkwSDcyMCIgc3Ryb2tlPSIjMzk1MjY2Ii8+PHRleHQgeD0iMjQiIHk9Ijk1Ij4yMCU8L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0iNzAsMjE2LjAwIDk2LDE2NC44OCAxMjIsMTE2LjM3IDE0OCwxODEuOTggMTc0LDE5My4xNCAyMDAsMjA2LjM3IDIyNiwyMTMuMTIgMjUyLDIxMS4wNSAyNzgsMjExLjY4IDMwNCwxOTAuMjYgMzMwLDE5NC4yMiAzNTYsMTk4LjU0IDM4MiwxNzIuMzUgNDA4LDE4MC40NSA0MzQsMTk2LjExIDQ2MCwyMDAuNTIgNDg2LDE5OS44OSA1MTIsMTc4LjY1IDUzOCwxNjMuMjYgNTY0LDE4MC4zNiA1OTAsMjEzLjc1IDYxNiwyMDEuNjkgNjQyLDE5MC40NCA2NjgsMjA4LjYyIDY5NCwyMDguODkgNzIwLDIwOS42MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiZDczIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNCIvPjxwYXRoIGQ9Ik0yOCA2M2gzMCIgc3Ryb2tlPSIjZmZiZDczIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjggNCIvPjx0ZXh0IHg9IjYzIiB5PSI2OSIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmYmQ3MyI+TGFzdCB3ZWVrIDguNjIlPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjcwLDIxNi4wOSA5NiwxODQuNTkgMTIyLDIwMi4xNCAxNDgsMjA3LjU0IDE3NCwyMTcuNzEgMjAwLDIyNC40NiAyMjYsMjIzLjQ3IDI1MiwyMjIuMDMgMjc4LDIyMy44MyAzMDQsMjIwLjU5IDMzMCwyMjQuMzcgMzU2LDIwNC42NiAzODIsMTg1Ljg1IDQwOCwyMTYuMjcgNDM0LDIwOS4zNCA0NjAsMjEyLjA0IDQ4NiwyMjQuNDYgNTEyLDE5NC45NCA1MzgsMjE5LjE1IDU2NCwyMjQuNjQgNTkwLDIyNi44OSA2MTYsMjA1LjgzIDY0MiwyMjQuMDEgNjY4LDIxOS4zMyA2OTQsMjIzLjExIDcyMCwyMTYuOTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjYWRmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSI5IDMgMiAzIi8+PHBhdGggZD0iTTIwNyA2M2gzMCIgc3Ryb2tlPSIjZGNhZGZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IjkgMyAyIDMiLz48dGV4dCB4PSIyNDIiIHk9IjY5IiBmb250LXNpemU9IjE0IiBmaWxsPSIjZGNhZGZmIj44IHdlZWtzIDYuMTglPC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9IjcwLDIyMi41NyA5NiwyMTEuNTkgMTIyLDIwNS4wMiAxNDgsMjIwLjk1IDE3NCwyMTkuMTUgMjAwLDIyMy45MiAyMjYsMjE5Ljg3IDI1MiwyMjEuMTMgMjc4LDIyMC43NyAzMDQsMjE3LjUzIDMzMCwyMjUuNTQgMzU2LDIxNS45MSAzODIsMjEzLjkzIDQwOCwyMTEuMTQgNDM0LDIxNS4xMCA0NjAsMjE4LjA3IDQ4NiwyMTkuNDIgNTEyLDE5OC45MCA1MzgsMjA4LjcxIDU2NCwyMTcuNDQgNTkwLDIyOC4wNiA2MTYsMjE0LjIwIDY0MiwyMTguMDcgNjY4LDIyMi4yMSA2OTQsMjIwLjQxIDcyMCwyMjEuNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc1YmFmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiLz48cGF0aCBkPSJNMzgyIDYzaDMwIiBzdHJva2U9IiM3NWJhZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIi8+PHRleHQgeD0iNDE3IiB5PSI2OSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzc1YmFmZiI+WEdCb29zdCA1Ljg1JTwvdGV4dD48cG9seWxpbmUgcG9pbnRzPSI3MCwyMjUuODEgOTYsMjA1Ljc0IDEyMiwyMTQuNTYgMTQ4LDIxOS4xNSAxNzQsMjIwLjUwIDIwMCwyMzAuNDkgMjI2LDIyNS4yNyAyNTIsMjI2LjE3IDI3OCwyMjcuMTYgMzA0LDIyMy4xMSAzMzAsMjI2LjM1IDM1NiwyMTkuNjkgMzgyLDIxOC43MCA0MDgsMjIxLjQwIDQzNCwyMTUuOTEgNDYwLDIxOC43MCA0ODYsMjI3LjYxIDUxMiwyMDMuNjcgNTM4LDIxNy44MCA1NjQsMjI1LjgxIDU5MCwyMzEuNDggNjE2LDIxNi44MSA2NDIsMjIzLjAyIDY2OCwyMjIuMjEgNjk0LDIyNC4wMSA3MjAsMjI1LjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiM1N2VkZDAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0ibm9uZSIvPjxwYXRoIGQ9Ik01NjMgNjNoMzAiIHN0cm9rZT0iIzU3ZWRkMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSJub25lIi8+PHRleHQgeD0iNTk4IiB5PSI2OSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzU3ZWRkMCI+Q2hyb25vcy0yIDUuNDAlPC90ZXh0Pjx0ZXh0IHg9IjcwIiB5PSIzMDAiPk1hciAyLCAyMDI2PC90ZXh0Pjx0ZXh0IHg9IjcyMCIgeT0iMzAwIiB0ZXh0LWFuY2hvcj0iZW5kIj5BdWcgMjQsIDIwMjY8L3RleHQ+PC9nPjwvc3ZnPgo=" alt="One-hour Chicago forecast errors over 26 weeks for four methods." /></p>
+<table>
+<thead>
+<tr>
+<th>Chicago · mean weekly error</th>
+<th style="text-align:right">One hour ahead</th>
+<th style="text-align:right">One day ahead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Last week</td>
+<td style="text-align:right">8.62%</td>
+<td style="text-align:right">8.62%</td>
+</tr>
+<tr>
+<td>Adjusted eight-week average</td>
+<td style="text-align:right">6.18%</td>
+<td style="text-align:right">6.78%</td>
+</tr>
+<tr>
+<td>Local XGBoost</td>
+<td style="text-align:right">5.85%</td>
+<td style="text-align:right">6.75%</td>
+</tr>
+<tr>
+<td>Chronos-2</td>
+<td style="text-align:right">5.40%</td>
+<td style="text-align:right">6.15%</td>
+</tr>
+</tbody>
+</table>
+<p>An hour ahead, XGBoost beat the adjusted average in just <strong>15 of 26 weeks</strong>. A day ahead, they were nearly level. I’d keep that simple forecast in the next trial.</p>
+<p>Chronos-2 against XGBoost at one hour gave me <strong>23 wins, 2 losses, 1 tie</strong>. XGBoost won March 9 and 23. Both scored 5.31% the week of August 10 at the published precision. I haven’t run Chronos-2 in the depot.</p>
+<details>
+<summary>What did the models get to learn?</summary>
+<p>I <a href="https://github.com/yannickYamo/depot-twin/blob/41733ef4e147de7212be0e7d0497c0357da87569/docs/ML.md">sampled Chicago rides</a> down to about 500 an hour. Each week I refit XGBoost with settings from San Francisco. The latest eight weeks went to early stopping and calibration. Earlier data trained the trees to minimize squared error on the ratio to last week.</p>
+<p>I scored absolute misses. Chronos-2 supplied a median, which fits that scoring rule. I used it without local training and can’t rule out exposure to earlier Chicago records. That’s why I’d limit the result to these recipes on these weeks.</p>
+</details>
 <p><strong>For your product.</strong> Compare both versions on the same cases, several times over. Then ask whether the test could be in the model’s training data.</p>
 <h2 id="04--what-if-the-planner-knew-the-future">04 · What if the planner knew the future?</h2>
 <p>Make your guess before you scroll. The depot has 1,000 cars and I hand the planner the exact ride requests before they happen. How many more riders get a car?</p>
 <p>In <a href="https://github.com/yannickYamo/depot-twin/blob/41733ef4e147de7212be0e7d0497c0357da87569/EVALS.md#L1078">this San Francisco replay</a>, I kept the planner fixed and changed the forecast and its upper bound. I repeated it three times with different random draws, over a fortnight I’d already used in earlier studies.</p>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMzM2IiB3aWR0aD0iNzYwIiBoZWlnaHQ9IjMzNiI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgcng9IjE0IiBmaWxsPSIjMTAyNzNjIi8+PGcgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIj48dGV4dCB4PSIyNCIgeT0iMzQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjIyIj5SZXF1ZXN0cyBzZXJ2ZWQgICAvICAgZm91ciBmb3JlY2FzdHM8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjExNiI+TGFzdCB3ZWVrPC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSIxNzQiPkxvY2FsIG1vZGVsPC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSIyMzIiPlBlcmZlY3QgZm9yZXNpZ2h0PC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSIyOTAiPkJyb2tlbiBmZWVkPC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSI2NiIgZmlsbD0iI2ZmYmQ3MyI+4pagIFBvd2VyIGxpbWl0PC90ZXh0PjxyZWN0IHg9IjIyNSIgeT0iOTAiIHdpZHRoPSIzNTUuMjciIGhlaWdodD0iMTMiIHJ4PSI0IiBmaWxsPSIjZmZiZDczIi8+PHRleHQgeD0iNzMwIiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSIxMDMiIGZpbGw9IiNmZmJkNzMiPjg3LjcyJTwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjE0OCIgd2lkdGg9IjM1NS4yNyIgaGVpZ2h0PSIxMyIgcng9IjQiIGZpbGw9IiNmZmJkNzMiLz48dGV4dCB4PSI3MzAiIHRleHQtYW5jaG9yPSJlbmQiIHk9IjE2MSIgZmlsbD0iI2ZmYmQ3MyI+ODcuNzIlPC90ZXh0PjxyZWN0IHg9IjIyNSIgeT0iMjA2IiB3aWR0aD0iMzU1LjI3IiBoZWlnaHQ9IjEzIiByeD0iNCIgZmlsbD0iI2ZmYmQ3MyIvPjx0ZXh0IHg9IjczMCIgdGV4dC1hbmNob3I9ImVuZCIgeT0iMjE5IiBmaWxsPSIjZmZiZDczIj44Ny43MiU8L3RleHQ+PHJlY3QgeD0iMjI1IiB5PSIyNjQiIHdpZHRoPSIzNTUuMjciIGhlaWdodD0iMTMiIHJ4PSI0IiBmaWxsPSIjZmZiZDczIi8+PHRleHQgeD0iNzMwIiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSIyNzciIGZpbGw9IiNmZmJkNzMiPjg3LjcyJTwvdGV4dD48dGV4dCB4PSIzMjQiIHk9IjY2IiBmaWxsPSIjNTdlZGQwIj7ilqAgVmVoaWNsZSBsaW1pdDwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjExMiIgd2lkdGg9IjQwMS44NCIgaGVpZ2h0PSIxMyIgcng9IjQiIGZpbGw9IiM1N2VkZDAiLz48dGV4dCB4PSI3MzAiIHRleHQtYW5jaG9yPSJlbmQiIHk9IjEyNSIgZmlsbD0iIzU3ZWRkMCI+OTkuMjIlPC90ZXh0PjxyZWN0IHg9IjIyNSIgeT0iMTcwIiB3aWR0aD0iNDAxLjY4IiBoZWlnaHQ9IjEzIiByeD0iNCIgZmlsbD0iIzU3ZWRkMCIvPjx0ZXh0IHg9IjczMCIgdGV4dC1hbmNob3I9ImVuZCIgeT0iMTgzIiBmaWxsPSIjNTdlZGQwIj45OS4xOCU8L3RleHQ+PHJlY3QgeD0iMjI1IiB5PSIyMjgiIHdpZHRoPSI0MDEuNzYiIGhlaWdodD0iMTMiIHJ4PSI0IiBmaWxsPSIjNTdlZGQwIi8+PHRleHQgeD0iNzMwIiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSIyNDEiIGZpbGw9IiM1N2VkZDAiPjk5LjIwJTwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjI4NiIgd2lkdGg9IjQwMS42OCIgaGVpZ2h0PSIxMyIgcng9IjQiIGZpbGw9IiM1N2VkZDAiLz48dGV4dCB4PSI3MzAiIHRleHQtYW5jaG9yPSJlbmQiIHk9IjI5OSIgZmlsbD0iIzU3ZWRkMCI+OTkuMTglPC90ZXh0PjwvZz48L3N2Zz4K" alt="When charging power ran out, all four forecasts served 87.72% of requests. With too few vehicles, the results differed by at most 0.04 percentage points." /></p>
-<p><strong>None.</strong> With 1,000 cars, even a perfect forecast left about one request in eight unserved. Before the run I’d written down that perfect foresight would be worth at least one point when there were too few cars at the peak. It came out 0.02 points behind last week’s numbers.</p>
+<p><strong>No measurable gain with this planner.</strong> Another planner might use the same information differently. With 1,000 cars, even a perfect forecast left about one request in eight unserved. Before the run I’d written down that perfect foresight would be worth at least one point when there were too few cars at the peak. It came out 0.02 points behind last week’s numbers.</p>
 <p>The local model did shrink the planner’s spare margin from roughly 127 cars’ worth of rides to 100. That’s how much room it leaves for a wrong forecast. I couldn’t take 27 cars off the lot on the strength of that number.</p>
 <h3>Take a depot apart</h3>
-<p>Why would a planner that knows the future do no better? Here’s an invented depot with 100 cars. You control the charging power.</p>
+<p>In this invented 100-car depot, you control the charging power. The best input tells the planner exactly how many requests will arrive <strong>this hour</strong>. It can’t see the concert coming or charge ahead of it.</p>
 <pre><code class="language-sh">python3 depot.py --power 100
 python3 depot.py --power 250
 python3 depot.py --power 250 --concert
@@ -94,7 +129,7 @@ python3 depot.py --power 250 --concert
 <tr>
 <th>Small depot</th>
 <th style="text-align:right">Last week’s forecast</th>
-<th style="text-align:right">Perfect forecast</th>
+<th style="text-align:right">Exact demand this hour</th>
 <th style="text-align:right">Charging calls the planner made</th>
 </tr>
 </thead>
@@ -120,12 +155,10 @@ python3 depot.py --power 250 --concert
 </tbody>
 </table>
 <p>In the first row, about 50 of the 100 cars are parked at any moment with no power left to charge them. Every hour the depot uses all the power it has. Cars come in because they’re nearly empty, so the planner never gets to choose who charges. The recorded 1,000-car depot had the same symptom. In <a href="https://github.com/yannickYamo/depot-twin/blob/41733ef4e147de7212be0e7d0497c0357da87569/EVALS.md#L753">a companion run</a>, low batteries made every one of the charging calls.</p>
-<p>Give the depot more power and last week’s numbers are already good enough. The concert is where the perfect forecast makes the biggest difference. It knows about the concert, last week didn’t, and the depot has the power to act on it.</p>
-<p><strong>In the small depot, a better prediction needed two things before it could help. It had to know something last week didn’t, and the depot had to be free to act on it.</strong></p>
-<p>That’s a pattern to look for, and it doesn’t explain everything I recorded. When 500 cars were too few for the peak, I expected foresight to help and it didn’t. The only way to know is to run the perfect forecast.</p>
+<p>Try the concert with plenty of power. Knowing this hour’s demand keeps cars available when the crowd leaves. At three rides per car per hour, the fleet can handle at most 300 an hour. Even serving every request up to that limit only gets you to 98.99% for the week.</p>
 <p><strong>For your product.</strong> Replace the model with the right answers and measure what the customer gets. Suppose a support assistant classifies every refund perfectly and each one still waits five days for approval. A better classifier won’t get anyone paid sooner.</p>
 <h2 id="05--which-schedule-would-you-try-first">05 · Which schedule would you try first?</h2>
-<p>Say you manage 500 cars and promise to serve 99% of requests. Which row would you pick if you paid the electricity bill? Would you pick the same one if you kept the fares?</p>
+<p>Say you manage 500 cars and promise to serve 99% of requests in every run. Which row would you pick if you paid the electricity bill? Would you pick the same one if you kept the fares?</p>
 <table>
 <thead>
 <tr>
@@ -162,23 +195,62 @@ python3 depot.py --power 250 --concert
 </tr>
 </tbody>
 </table>
-<p>The plain rule uses no forecast and ignores the clock. The clock rule steers cars away from expensive hours and waits for a free charger. Both plans use forecasts and steer returns by time of day. Only the price-aware plan sees electricity prices. The <a href="https://github.com/yannickYamo/depot-twin/blob/41733ef4e147de7212be0e7d0497c0357da87569/EVALS.md#L753">five simulated runs</a> each had seven warm-up days and seven scored days.</p>
-<pre><code class="language-sh">python3 step5_decide.py --minimum 99 --goal energy
-python3 step5_decide.py --minimum 99.5 --goal energy
+<p>The cheapest row looked good to me. Then I checked the <a href="#runs.json">five runs</a> behind that 99.03% average.</p>
+<table>
+<thead>
+<tr>
+<th>Clock rule</th>
+<th style="text-align:right">401</th>
+<th style="text-align:right">402</th>
+<th style="text-align:right">403</th>
+<th style="text-align:right">404</th>
+<th style="text-align:right">405</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requests served</td>
+<td style="text-align:right">99.110%</td>
+<td style="text-align:right">99.378%</td>
+<td style="text-align:right">98.895%</td>
+<td style="text-align:right">98.996%</td>
+<td style="text-align:right">98.781%</td>
+</tr>
+<tr>
+<td>Clears 99%</td>
+<td style="text-align:right">Yes</td>
+<td style="text-align:right">Yes</td>
+<td style="text-align:right">No</td>
+<td style="text-align:right">No</td>
+<td style="text-align:right">No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three runs missed the promise.</strong> Run 404 looks like a pass if you round to two decimals. I now check each run at full precision and exclude a schedule if any run misses the target or strands a car. Only then do I compare costs.</p>
+<pre><code class="language-sh">python3 step5_decide.py --minimum 98.7 --goal energy
+python3 step5_decide.py --minimum 99 --goal energy
 python3 step5_decide.py --minimum 99 --goal margin
 </code></pre>
-<p>The clock rule saves $1.59 in electricity per car per day over the clock-steered plan. Count the fares you give up and you’re <strong>$3.39 behind</strong> on the unrounded figures. We’ve only subtracted energy, so other operating costs could change the answer.</p>
-<p>The clock-steered plan beats the plain rule by $3.53. Without clock steering the same plan earned $494.89, so about $2.90 of that comes from the clock. Showing the planner electricity prices added nothing on top. I’d take the clock-steered plan into the next trial. It delivered almost the same result without a live price feed.</p>
-<p>Look again at 99.03%. It clears the floor by three hundredths of a point, and I only published the average of the five runs. I can’t tell you how often a week would land below 99%. Raise the floor to 99.5% and the clock rule drops out. I’d replay both plans on fresh days before changing anything in service, because a weekly average can hide a terrible Tuesday.</p>
+<p>At 98.7% the clock rule wins on electricity. At 99% I’d advance the <strong>clock-steered plan</strong> to a trial on fresh weeks. It served every request in all five runs. The price-aware plan did too, but it used hourly prices for almost the same result.</p>
+<details>
+<summary>How much did the clock save?</summary>
+<p>The plain rule calls cars in when charge runs low. The clock rule also considers peak prices and waits for a free charger. Both plans use forecasts and steer returns by time. Only the price-aware optimizer sees the tariff.</p>
+<p>The clock rule saves $1.59 in electricity per car per day over the clock-steered plan. Count the lost fares and it’s <strong>$3.39 behind</strong> using unrounded figures. Other operating costs are excluded.</p>
+<p>The clock-steered plan beats the plain rule by $3.53 per car per day on fares less energy. Without clock steering the same plan earned $494.89, so about $2.90 of the gain came from timing. The advantage over the plain rule ranged from $2.94 to $4.08 across <a href="https://github.com/yannickYamo/depot-twin/blob/41733ef4e147de7212be0e7d0497c0357da87569/EVALS.md#L753">five random draws of the same week</a>. That tells me little about a different week.</p>
+</details>
 <p><strong>For your product.</strong> Agree on the service you won’t give up before anyone sees the cost savings. Keep a simple rule in the table so you can see what the model adds.</p>
 <h2 id="06--did-the-fallback-help-riders">06 · Did the fallback help riders?</h2>
 <p>On day eight I <a href="https://github.com/yannickYamo/depot-twin/blob/41733ef4e147de7212be0e7d0497c0357da87569/EVALS.md#L642">cut the forecast to 33%</a> of its original value. When demand exceeded the forecast’s upper bound in eight of the last twelve hours, the controller switched to a fixed charging rule. At each fleet size the guard caught all three faults within eight hours and stayed quiet on all three healthy runs.</p>
 <p>Would you turn on automatic switching? Decide before you look at the chart.</p>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTkyIiB3aWR0aD0iNzYwIiBoZWlnaHQ9IjE5MiI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgcng9IjE0IiBmaWxsPSIjMTAyNzNjIi8+PGcgZm9udC1mYW1pbHk9IkRlamFWdSBTYW5zLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIj48dGV4dCB4PSIyNCIgeT0iMzQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjIyIj5NaXNzZWQgcmlkZXMgcGVyIDEwLDAwMCByZXF1ZXN0cyAgIC8gICAxLDAwMCBjYXJzPC90ZXh0Pjx0ZXh0IHg9IjI0IiB5PSI3NSI+SGVhbHRoeSBmb3JlY2FzdDwvdGV4dD48dGV4dCB4PSIyNCIgeT0iMTA0Ij5Ccm9rZW4gZm9yZWNhc3Q8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjEzMyI+QnJva2VuICsgZmFsbGJhY2s8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjE2MiI+U2ltcGxlIHJ1bGUgYWxsIHdlZWs8L3RleHQ+PHJlY3QgeD0iMjI1IiB5PSI2MiIgd2lkdGg9IjM1Mi4zNSIgaGVpZ2h0PSIxMyIgcng9IjQiIGZpbGw9IiM1N2VkZDAiLz48dGV4dCB4PSI3MzAiIHRleHQtYW5jaG9yPSJlbmQiIHk9Ijc1IiBmaWxsPSIjNTdlZGQwIj4xLDEzMTwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjkxIiB3aWR0aD0iMzUyLjM1IiBoZWlnaHQ9IjEzIiByeD0iNCIgZmlsbD0iIzU3ZWRkMCIvPjx0ZXh0IHg9IjczMCIgdGV4dC1hbmNob3I9ImVuZCIgeT0iMTA0IiBmaWxsPSIjNTdlZGQwIj4xLDEzMTwvdGV4dD48cmVjdCB4PSIyMjUiIHk9IjEyMCIgd2lkdGg9IjM5MC4wNSIgaGVpZ2h0PSIxMyIgcng9IjQiIGZpbGw9IiNmZmJkNzMiLz48dGV4dCB4PSI3MzAiIHRleHQtYW5jaG9yPSJlbmQiIHk9IjEzMyIgZmlsbD0iI2ZmYmQ3MyI+MSwyNTI8L3RleHQ+PHJlY3QgeD0iMjI1IiB5PSIxNDkiIHdpZHRoPSIzNDQuODciIGhlaWdodD0iMTMiIHJ4PSI0IiBmaWxsPSIjNTdlZGQwIi8+PHRleHQgeD0iNzMwIiB0ZXh0LWFuY2hvcj0iZW5kIiB5PSIxNjIiIGZpbGw9IiM1N2VkZDAiPjEsMTA3PC90ZXh0PjwvZz48L3N2Zz4K" alt="Missed rides per 10,000 requests with 1,000 cars. Healthy forecast 1,131, broken forecast 1,131, broken forecast with fallback 1,252, simple rule all week 1,107." /></p>
-<p><strong>The alarm was right. The switch cost riders.</strong> With 1,000 cars, both forecasts served 88.69% of requests at the precision we recorded. Service fell to 87.48% when the fallback took over. That’s 121 more missed rides for every 10,000 requests. With 500 cars, nothing changed either way.</p>
-<p>The fixed rule wasn’t a bad rule. It served 88.93% when it ran all week. Changing rules in the middle of the week is what cost rides. I’d have signed off on the guard if I’d stopped at detection.</p>
+<p><strong>The alarm worked. Would you trust the switch?</strong> At 1,000 cars, the healthy and broken forecasts both served 88.69% of requests at the reported precision. Switching cut service to 87.48%. That’s <strong>121 more missed rides per 10,000 requests over seven days</strong>. Running the fixed rule all week served 88.93%. At 500 cars, service stayed at 100%.</p>
+<p>I also checked the batteries. Across the three 1,000-car runs, the fleet ended at <strong>27.94% average charge without switching and 37.78% with it</strong>, including cars still plugged in. Some of the cost may be a one-time refill. I’d run longer before projecting that loss into another week.</p>
+<p>This was one severe underforecast. With a clean history, eight hours is the earliest this rule can fire. It watches for demand above the upper bound, so a forecast that runs too high can slip by.</p>
 <h3>When would the switch help?</h3>
+<p>At 250 rides of charge per hour, switching leaves you 28 rides behind after three days and 80 ahead after four. At 200, the switch takes seven days to pull ahead. How long do your outages last?</p>
 <p>Break the forecast in the small depot and run <code>python3 step6_monitor.py</code>.</p>
+<details>
+<summary>Where did the missing rides go?</summary>
 <table>
 <thead>
 <tr>
@@ -227,15 +299,8 @@ python3 step5_decide.py --minimum 99 --goal margin
 </tr>
 </tbody>
 </table>
-<p>Switching costs about seven points or more on the first day at all three depots, because the rule inherits a fleet that was positioned for a different plan. What happens next depends on which one runs the depot better from there.</p>
-<ul>
-<li><strong>Short of power.</strong> They end up level, so the first day is never repaid.</li>
-<li><strong>Just enough.</strong> The planner copes with a broken forecast better than the rule copes without one. Switching costs seven points over the week.</li>
-<li><strong>Plenty.</strong> The broken forecast sends too many cars to charge just before rush hour. The rule avoids that and earns the first day back.</li>
-</ul>
-<p><strong>Switch only when the backup beats the broken system by enough to repay the first day.</strong> Over a failure that lasts a week, that starts at around 200 rides of charge an hour here.</p>
-<p>Ask how long your failures last, too. At 250 rides of charge per hour, switching leaves us 28 rides behind after three days and 80 ahead after four. At 200, it takes seven days to catch up. If your team usually fixes the feed the same afternoon, switching here would only cost riders.</p>
-<p>The small depot does lose rides to a broken forecast when power is short, and the recorded one didn’t, so use it to understand the trade and not to predict the size.</p>
+<p>Switching cost about seven points or more on the first day at all three depots. At power 100, switching cost 279 rides. The cars also finished with exactly 279 more rides’ worth of charge. Both runs started with 357 and added 16,800. One ended with 680, the other with 959. The riders who missed out still had to get home.</p>
+</details>
 <p><strong>I’d pilot the alert and leave the switch off.</strong> The fleet operator can review the warning while we replay the alternative schedule in parallel. Before enabling automatic switching, I’d require detection within 12 hours, zero switches on healthy runs and no loss of service during faults at either fleet size. The recorded drop comes from three runs, so I’d repeat it with more.</p>
 <p><strong>For your product.</strong> Trigger the failure on purpose, then measure the customer’s result with the rescue on and off. Include the first day and run it for as long as your real failures last.</p>
 <h2 id="07--would-yours-work-in-production">07 · Would yours work in production?</h2>
@@ -277,7 +342,7 @@ python3 step5_decide.py --minimum 99 --goal margin
 <tr>
 <td>Does the fallback help?</td>
 <td>Break it with the rescue on and off</td>
-<td>121 more missed rides per 10,000</td>
+<td>121 more missed rides per 10,000 over seven days</td>
 <td>Leave the switch off</td>
 </tr>
 </tbody>
@@ -324,10 +389,13 @@ python3 step5_decide.py --minimum 99 --goal margin
 </table>
 <pre><code class="language-sh">python3 review.py example-review.csv --worth 1 --cases 500
 </code></pre>
+<details>
+<summary>How many customers would convince me?</summary>
 <p>I’d want at least one extra resolution per 100 customers to justify the change. That’s my <code>--worth 1</code>. The assistant gained two. Is that enough?</p>
 <p>Try 500, 10,000 and 50,000 customers per group with the same illustrative rates (some are rounded). At 500, even a loss is plausible. At 10,000, the approximate 95% interval runs from <strong>0.76 to 3.24 points</strong>. I’d expect a gain, but it could still fall short of the one point I need. At 50,000 the range clears that bar. The assistant still needs to justify its cost against the help page.</p>
 <p>Use <code>--cases</code> only for equally sized, independent random groups with one yes or no outcome per customer. The first three comparisons use separate approximate 95% intervals for differences in proportions (Newcombe’s method with Wilson limits). Choose your primary comparison up front. Changing the sample size here is a teaching exercise. Only new observations strengthen real evidence.</p>
 <p>For unequal groups or repeated customers, omit <code>--cases</code> and read the observed gaps only. The two fault checks always use matched replays. Keep each case ID and count how often the change rescued a case or lost one. Percentages alone can’t tell you how often the same case changed sides. Staff judgments also need validation against real customer outcomes.</p>
+</details>
 <h3>How I’d test this with a fleet</h3>
 <p>These checks only cover the conditions you replayed. Before a real depot runs on this plan, I’d want it to pass three more.</p>
 <table>
@@ -367,6 +435,7 @@ python3 step5_decide.py --minimum 99 --goal margin
 <pre><code class="language-sh">python3 -m unittest -v
 python3 chart.py
 </code></pre>
+<p><a href="#runs.json">Individual reruns</a> supplement the published averages. To reproduce those 20 cost and six guard runs, use <a href="#replay.py">replay.py</a> from the Depot Twin repository root with its simulation environment and data installed. Run <code>python /path/to/lesson/replay.py &gt; rerun.json</code>. The guard measurement averages each car’s final charge fraction, including unfinished charging sessions.</p>
 <p>To rebuild the extract from an existing checkout at <a href="https://github.com/yannickYamo/depot-twin/tree/41733ef4e147de7212be0e7d0497c0357da87569">the recorded revision</a>, run these commands from the lesson directory.</p>
 <pre><code class="language-sh">python3 extract.py /path/to/depot-twin &gt; rebuilt.json
 diff evidence.json rebuilt.json
@@ -439,17 +508,23 @@ if __name__ == &#x27;__main__&#x27;:
     if not 0 &lt;= args.drop &lt; 100:
         parser.error(&#x27;Choose 0 to 99 so peak demand stays positive.&#x27;)
     main(args.drop)
-</pre></details><details id="step3_measure.py"><summary>step3_measure.py</summary><pre>&quot;&quot;&quot;Compare forecasts on matched Chicago weeks.&quot;&quot;&quot;
+</pre></details><details id="step3_measure.py"><summary>step3_measure.py</summary><pre>&quot;&quot;&quot;Compare forecasts on matched Chicago weeks at the saved precision.&quot;&quot;&quot;
 from statistics import mean
 from lab import DATA
 
 
 def main():
     print(&#x27;03  Which forecast wins over 26 weeks?  [E24 Chicago]&#x27;)
-    for h, scores in DATA[&#x27;errors&#x27;].items():
-        wins = sum(a &lt; b for a, b in zip(scores[&#x27;pretrained&#x27;], scores[&#x27;trained_here&#x27;], strict=True))
-        print(&#x27;   &#x27;, h, &#x27; | &#x27;.join(f&#x27;{k} {mean(v):.2%}&#x27; for k, v in scores.items()))
-        print(f&quot;    Pretrained beat trained locally in {wins}/{len(DATA[&#x27;weeks&#x27;])} weeks.&quot;)
+    for h, e in DATA[&#x27;errors&#x27;].items():
+        print(&#x27;   &#x27;, h, &#x27; | &#x27;.join(f&#x27;{k} {mean(e[k]):.2%}&#x27; for k in
+                                  (&#x27;last_week&#x27;, &#x27;average&#x27;, &#x27;trained_here&#x27;, &#x27;pretrained&#x27;)))
+        for label, a, b in [(&#x27;Chronos-2 vs XGBoost&#x27;, &#x27;pretrained&#x27;, &#x27;trained_here&#x27;),
+                            (&#x27;XGBoost vs adjusted average&#x27;, &#x27;trained_here&#x27;, &#x27;average&#x27;)]:
+            pairs = list(zip(e[a], e[b], strict=True))
+            wins = sum(x &lt; y for x, y in pairs)
+            losses = sum(x &gt; y for x, y in pairs)
+            ties = len(pairs) - wins - losses
+            print(f&quot;    {label} | {wins} wins, {losses} losses, {ties} tie{&#x27;s&#x27; if ties != 1 else &#x27;&#x27;}&quot;)
 
 
 if __name__ == &#x27;__main__&#x27;:
@@ -477,16 +552,21 @@ if __name__ == &#x27;__main__&#x27;:
     main()
 </pre></details><details id="step5_decide.py"><summary>step5_decide.py</summary><pre>&quot;&quot;&quot;Choose a policy after setting a service floor.&quot;&quot;&quot;
 import argparse
-from lab import DATA
+from lab import DATA, replays
 
 OPTIONS = {&#x27;plain rule&#x27;: &#x27;threshold&#x27;, &#x27;clock rule&#x27;: &#x27;threshold_steered_waits&#x27;, &#x27;price-aware plan&#x27;: &#x27;plan_with_prices&#x27;,
            &#x27;clock-steered plan&#x27;: &#x27;plan_clock_only&#x27;}
 
 
+def qualifies(key, minimum):
+    rows = replays(key)
+    return (sorted(r[&#x27;seed&#x27;] for r in rows) == list(range(401, 406))
+            and all(r[&#x27;served&#x27;] * 100 &gt;= minimum and r[&#x27;stranded&#x27;] == 0 for r in rows))
+
+
 def choose(minimum, goal):
     feasible = {name: DATA[&#x27;policies&#x27;][key] for name, key in OPTIONS.items()
-                if DATA[&#x27;policies&#x27;][key][&#x27;served&#x27;] * 100 &gt;= minimum
-                and DATA[&#x27;policies&#x27;][key][&#x27;stranded&#x27;] == 0}
+                if qualifies(key, minimum)}
     if not feasible:
         return &#x27;hold&#x27;
     if goal == &#x27;energy&#x27;:
@@ -502,7 +582,9 @@ def main(minimum=99, goal=&#x27;energy&#x27;):
         row = DATA[&#x27;policies&#x27;][key]
         print(f&quot;    {name:20} {row[&#x27;served&#x27;]:.2%} served | energy ${row[&#x27;energy_cost_per_vehicle_day&#x27;]:.2f}&quot;
               f&quot; | fares less energy ${row[&#x27;fares_less_energy_per_vehicle_day&#x27;]:.2f} per vehicle-day&quot;)
-    print(f&#x27;    Floor {minimum}% | goal {goal} | best recorded value: {choose(minimum, goal)}&#x27;)
+        print(&#x27;      &#x27;, &#x27; &#x27;.join(f&quot;{r[&#x27;seed&#x27;]} {r[&#x27;served&#x27;]:.3%}&quot; for r in replays(key)),
+              &#x27;eligible&#x27; if qualifies(key, minimum) else &#x27;excluded&#x27;)
+    print(f&#x27;    Floor {minimum}% | goal {goal} | best eligible plan across all five runs: {choose(minimum, goal)}&#x27;)
 
 
 if __name__ == &#x27;__main__&#x27;:
@@ -515,7 +597,7 @@ if __name__ == &#x27;__main__&#x27;:
     main(args.minimum, args.goal)
 </pre></details><details id="step6_monitor.py"><summary>step6_monitor.py</summary><pre>&quot;&quot;&quot;Separate detecting a stale forecast from improving ride service.&quot;&quot;&quot;
 from depot import compare, days, payback, share
-from lab import DATA
+from lab import DATA, replays
 
 
 def recorded(size):
@@ -535,6 +617,10 @@ def main():
             print(f&#x27;      {name:21} {served:7.2%}&#x27;)
         print(f&quot;      Fault cost {100 * (rows[&#x27;broken forecast&#x27;] - rows[&#x27;healthy forecast&#x27;]):+.2f} points&quot;
               f&quot; | fallback changed it by {100 * (rows[&#x27;broken + fallback&#x27;] - rows[&#x27;broken forecast&#x27;]):+.2f}&quot;)
+    for arm in (&#x27;fault&#x27;, &#x27;fault_guarded&#x27;):
+        rows = replays(arm)
+        print(f&quot;    {arm} | mean ending charge after seven scored days, 1,000 cars: &quot;
+              f&quot;{sum(r[&#x27;ending_soc&#x27;] for r in rows)/len(rows):.2%}&quot;)
     print(&#x27;    Same fallback, three power supplies  [invented small depot]&#x27;)
     for power in (100, 130, 250):
         runs = compare(power)
@@ -542,6 +628,7 @@ def main():
         for name in (&#x27;broken&#x27;, &#x27;broken + fallback&#x27;, &#x27;simple rule&#x27;):
             first, *rest = days(runs[name])
             print(f&#x27;        {name:18} {share(runs[name]):7.2%} | first day {first:4.0%} | average after {sum(rest) / 6:4.0%}&#x27;)
+            print(f&quot;          Stored charge at close: {runs[name][&#x27;end_charge&#x27;]} rides&quot;)
         change = 100 * (share(runs[&#x27;broken + fallback&#x27;]) - share(runs[&#x27;broken&#x27;]))
         day = payback(runs[&#x27;broken&#x27;], runs[&#x27;broken + fallback&#x27;])
         print(f&quot;        Fallback changed it by {change:+.2f} points | {f&#x27;ahead from day {day}&#x27; if day else &#x27;still behind after seven days&#x27;}&quot;)
@@ -706,6 +793,8 @@ def simulate(power=100, kind=&#x27;last week&#x27;, planner=True, fallback=False
         day, hour = divmod(t, 24)
         asked, expected = requests(day, hour, concert), predict(kind, day, hour, concert)
 
+        if t == WARMUP * 24:
+            out[&quot;start_charge&quot;] = sum(battery)
         # 1. Cars that are nearly empty come in first.
         forced = [c for c in range(CARS) if c not in depot and battery[c] &lt; LOW]
         depot += forced
@@ -764,6 +853,7 @@ def simulate(power=100, kind=&#x27;last week&#x27;, planner=True, fallback=False
         out[&#x27;forced&#x27;] += len(forced)
         out[&#x27;charged&#x27;] += power - left
         out[&#x27;hours&#x27;].append([asked, asked - waiting, len(road), charging, waiting_cars])
+    out[&quot;end_charge&quot;] = sum(battery)
     return out
 
 
@@ -807,7 +897,8 @@ def main(power=100, concert=False, show=tuple(ARMS)):
     for name in show:
         run = simulate(power, concert=concert, **ARMS[name])
         calls = f&quot; | planner made {in_control(run):4.0%} of charging calls&quot; if name in (&#x27;last week&#x27;, &#x27;perfect&#x27;, &#x27;broken&#x27;) else &#x27;&#x27;
-        print(f&#x27;      {name:18} {share(run):7.2%} served | {parked(run):4.1f} cars waiting for power{calls}&#x27;)
+        label = &#x27;exact current hour&#x27; if name == &#x27;perfect&#x27; else name
+        print(f&#x27;      {label:18} {share(run):7.2%} served | {parked(run):4.1f} cars waiting for power{calls}&#x27;)
 
 
 if __name__ == &#x27;__main__&#x27;:
@@ -818,6 +909,204 @@ if __name__ == &#x27;__main__&#x27;:
     if not 40 &lt;= args.power &lt;= 400:
         parser.error(&#x27;Choose a power between 40 and 400.&#x27;)
     main(args.power, args.concert)
+</pre></details><details id="runs.json"><summary>runs.json</summary><pre>[
+  {
+    &quot;arm&quot;: &quot;threshold_steered_waits&quot;,
+    &quot;seed&quot;: 401,
+    &quot;served&quot;: 0.991100715284293,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 14.619874129543328,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 494.6655225164195
+  },
+  {
+    &quot;arm&quot;: &quot;threshold_steered_waits&quot;,
+    &quot;seed&quot;: 402,
+    &quot;served&quot;: 0.9937827047707467,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 14.732704425054333,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 496.33897880475934
+  },
+  {
+    &quot;arm&quot;: &quot;threshold_steered_waits&quot;,
+    &quot;seed&quot;: 403,
+    &quot;served&quot;: 0.9889480359705212,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 14.621887638648658,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 493.6352262743948
+  },
+  {
+    &quot;arm&quot;: &quot;threshold_steered_waits&quot;,
+    &quot;seed&quot;: 404,
+    &quot;served&quot;: 0.9899623827255537,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 14.579975287109447,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 494.3265417315242
+  },
+  {
+    &quot;arm&quot;: &quot;threshold_steered_waits&quot;,
+    &quot;seed&quot;: 405,
+    &quot;served&quot;: 0.9878075071946606,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 14.622446037660977,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 493.05962203687324
+  },
+  {
+    &quot;arm&quot;: &quot;threshold&quot;,
+    &quot;seed&quot;: 401,
+    &quot;served&quot;: 0.9975538391017321,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 18.879002426206473,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 493.7223858967749
+  },
+  {
+    &quot;arm&quot;: &quot;threshold&quot;,
+    &quot;seed&quot;: 402,
+    &quot;served&quot;: 0.9968756569491306,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 18.84091502966108,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 493.82137776537
+  },
+  {
+    &quot;arm&quot;: &quot;threshold&quot;,
+    &quot;seed&quot;: 403,
+    &quot;served&quot;: 0.9982181313699782,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 18.786177655422744,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 494.23518246880093
+  },
+  {
+    &quot;arm&quot;: &quot;threshold&quot;,
+    &quot;seed&quot;: 404,
+    &quot;served&quot;: 0.9993529029440061,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 18.753855288567788,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 494.98001377975527
+  },
+  {
+    &quot;arm&quot;: &quot;threshold&quot;,
+    &quot;seed&quot;: 405,
+    &quot;served&quot;: 0.9990824338916938,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 18.924258453302908,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 494.55253993179036
+  },
+  {
+    &quot;arm&quot;: &quot;plan_clock_only&quot;,
+    &quot;seed&quot;: 401,
+    &quot;served&quot;: 1.0,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 16.187743113530907,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 497.67062545789764
+  },
+  {
+    &quot;arm&quot;: &quot;plan_clock_only&quot;,
+    &quot;seed&quot;: 402,
+    &quot;served&quot;: 1.0,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 16.3660441627731,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 497.90300155151266
+  },
+  {
+    &quot;arm&quot;: &quot;plan_clock_only&quot;,
+    &quot;seed&quot;: 403,
+    &quot;served&quot;: 1.0,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 16.186335991087372,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 497.7507925803412
+  },
+  {
+    &quot;arm&quot;: &quot;plan_clock_only&quot;,
+    &quot;seed&quot;: 404,
+    &quot;served&quot;: 1.0,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 16.150759900268785,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 497.9157600997313
+  },
+  {
+    &quot;arm&quot;: &quot;plan_clock_only&quot;,
+    &quot;seed&quot;: 405,
+    &quot;served&quot;: 1.0,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 16.220655836618022,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 497.727724163382
+  },
+  {
+    &quot;arm&quot;: &quot;plan_with_prices&quot;,
+    &quot;seed&quot;: 401,
+    &quot;served&quot;: 1.0,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 16.216228449499866,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 497.64214012192866
+  },
+  {
+    &quot;arm&quot;: &quot;plan_with_prices&quot;,
+    &quot;seed&quot;: 402,
+    &quot;served&quot;: 1.0,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 16.407998343953732,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 497.861047370332
+  },
+  {
+    &quot;arm&quot;: &quot;plan_with_prices&quot;,
+    &quot;seed&quot;: 403,
+    &quot;served&quot;: 1.0,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 16.22139476793189,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 497.71573380349673
+  },
+  {
+    &quot;arm&quot;: &quot;plan_with_prices&quot;,
+    &quot;seed&quot;: 404,
+    &quot;served&quot;: 1.0,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 16.23187347983822,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 497.83464652016175
+  },
+  {
+    &quot;arm&quot;: &quot;plan_with_prices&quot;,
+    &quot;seed&quot;: 405,
+    &quot;served&quot;: 1.0,
+    &quot;stranded&quot;: 0.0,
+    &quot;energy_cost_per_vehicle_day&quot;: 16.218794972714424,
+    &quot;fares_less_energy_per_vehicle_day&quot;: 497.7295850272856
+  },
+  {
+    &quot;arm&quot;: &quot;fault&quot;,
+    &quot;seed&quot;: 311,
+    &quot;served&quot;: 0.8877228959767174,
+    &quot;ending_soc&quot;: 0.2792495478680238
+  },
+  {
+    &quot;arm&quot;: &quot;fault&quot;,
+    &quot;seed&quot;: 312,
+    &quot;served&quot;: 0.8858848834422932,
+    &quot;ending_soc&quot;: 0.2791858767059508
+  },
+  {
+    &quot;arm&quot;: &quot;fault&quot;,
+    &quot;seed&quot;: 313,
+    &quot;served&quot;: 0.887100043373924,
+    &quot;ending_soc&quot;: 0.27969314944821355
+  },
+  {
+    &quot;arm&quot;: &quot;fault_guarded&quot;,
+    &quot;seed&quot;: 311,
+    &quot;served&quot;: 0.8756025999901653,
+    &quot;ending_soc&quot;: 0.3780794278159482
+  },
+  {
+    &quot;arm&quot;: &quot;fault_guarded&quot;,
+    &quot;seed&quot;: 312,
+    &quot;served&quot;: 0.8738662887434009,
+    &quot;ending_soc&quot;: 0.37750846217740064
+  },
+  {
+    &quot;arm&quot;: &quot;fault_guarded&quot;,
+    &quot;seed&quot;: 313,
+    &quot;served&quot;: 0.8750409476382808,
+    &quot;ending_soc&quot;: 0.37787844152607436
+  }
+]
 </pre></details><details id="example-review.csv"><summary>example-review.csv</summary><pre>system,outcome
 today,71
 candidate,73
@@ -940,6 +1229,34 @@ healthy,73
         0.0531,
         0.0511,
         0.0496
+      ],
+      &quot;average&quot;: [
+        0.0599,
+        0.0949,
+        0.0754,
+        0.0694,
+        0.0581,
+        0.0506,
+        0.0517,
+        0.0533,
+        0.0513,
+        0.0549,
+        0.0507,
+        0.0726,
+        0.0935,
+        0.0597,
+        0.0674,
+        0.0644,
+        0.0506,
+        0.0834,
+        0.0565,
+        0.0504,
+        0.0479,
+        0.0713,
+        0.0511,
+        0.0563,
+        0.0521,
+        0.0589
       ]
     },
     &quot;24h&quot;: {
@@ -1026,6 +1343,34 @@ healthy,73
         0.0539,
         0.0551,
         0.0582
+      ],
+      &quot;average&quot;: [
+        0.0654,
+        0.1057,
+        0.0995,
+        0.0811,
+        0.0661,
+        0.0619,
+        0.051,
+        0.0558,
+        0.055,
+        0.0696,
+        0.0535,
+        0.0796,
+        0.1073,
+        0.0621,
+        0.0696,
+        0.0682,
+        0.0529,
+        0.0898,
+        0.0656,
+        0.0523,
+        0.0475,
+        0.071,
+        0.0527,
+        0.0593,
+        0.0564,
+        0.0633
       ]
     }
   },
@@ -1212,6 +1557,43 @@ healthy,73
     }
   }
 }
+</pre></details><details id="replay.py"><summary>replay.py</summary><pre>&quot;&quot;&quot;Optional replication. Run with Depot Twin&#x27;s Python environment from its repo root.&quot;&quot;&quot;
+import json
+from concurrent.futures import ProcessPoolExecutor
+from unittest.mock import patch
+
+from depot_twin.evals.control import E12_START, E12_SEEDS, E10_SEEDS, e12_run, _e10_run
+from depot_twin.fleet import FleetSim
+
+
+def replay(job):
+    arm, seed = job
+    if arm.startswith(&#x27;fault&#x27;):
+        # FleetSim.soc is updated on release. Include cars still in charging sessions.
+        original = FleetSim.run
+        def capture(sim, days):
+            result = original(sim, days)
+            charge = sim.soc.copy()
+            for session in result.depot.sessions:
+                if session.ready_min is None:
+                    charge[int(session.visit.vehicle_id)] = session.soc
+            ending.append(float(charge.mean()))
+            return result
+        ending = []
+        with patch.object(FleetSim, &#x27;run&#x27;, capture):
+            row = _e10_run((arm, 1000, seed))
+        return dict(arm=arm, seed=seed, served=row[&#x27;served&#x27;], ending_soc=ending[0])
+    row = e12_run((arm, 500, seed, E12_START))
+    return {key: row[key] for key in (&#x27;arm&#x27;, &#x27;seed&#x27;, &#x27;served&#x27;, &#x27;stranded&#x27;,
+                                     &#x27;energy_cost_per_vehicle_day&#x27;, &#x27;fares_less_energy_per_vehicle_day&#x27;)}
+
+
+if __name__ == &#x27;__main__&#x27;:
+    jobs = [(arm, s) for arm in (&#x27;threshold_steered_waits&#x27;, &#x27;threshold&#x27;, &#x27;plan_clock_only&#x27;, &#x27;plan_with_prices&#x27;)
+            for s in E12_SEEDS]
+    jobs += [(arm, s) for arm in (&#x27;fault&#x27;, &#x27;fault_guarded&#x27;) for s in E10_SEEDS]
+    with ProcessPoolExecutor(5) as pool:
+        print(json.dumps(list(pool.map(replay, jobs)), indent=2))
 </pre></details><script>function openFile(){let e=document.getElementById(location.hash.slice(1));if(e){e.open=true;e.scrollIntoView()}}window.onhashchange=openFile;openFile()</script><style>
 .lab{background:#10273c;color:#edf7ff;padding:clamp(15px,3vw,28px);border-radius:17px;margin:22px 0;font:16px/1.45 system-ui;font-variant-numeric:tabular-nums}
 .lab strong{color:#65efd4}.lab label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
@@ -1231,9 +1613,208 @@ healthy,73
 .presets{display:flex;gap:8px;flex-wrap:wrap}.lab .presets button{float:none;flex:1}.axis{position:relative;background:#284863;height:28px;border-radius:5px}.axis i,.axis b,.axis:before{position:absolute}.axis i{top:10px;height:8px;background:#57edd0;border-radius:5px}.axis b,.axis:before{content:"";top:0;height:100%;width:3px;background:#ffbd73}.axis:before{left:50%;background:white}
 .balance{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:clamp(11px,2.6vw,16px);margin-bottom:16px}.balance .selected{background:#264964;border-radius:6px;outline:1px solid #89caff}.balance small{color:white;font-weight:500;font-size:inherit}.balance div div{height:126px;position:relative;background:linear-gradient(transparent 49.5%,#91a8bc 49.5% 50.5%,transparent 50.5%)}.balance i{position:absolute;width:62%;left:19%;border-radius:3px}
 @media(max-width:480px){.lab label:has(input[type=range]){flex-wrap:wrap}.lab input[type=range]{order:3;flex-basis:100%}.lab label b{margin-left:auto}.lab input[type=number]{min-width:0;width:5em;flex-basis:5em}.lab fieldset{min-width:0}.check{font-size:14px}.lab select{font-size:14px}}
+.draws{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;font-size:14px}.draws div{background:#203f5b;padding:6px 2px;border-radius:5px}@media(max-width:520px){.draws{grid-template-columns:repeat(3,1fr);font-size:13px}}
 </style>
 <script>
-const D={
+const runs=[
+  {
+    "arm": "threshold_steered_waits",
+    "seed": 401,
+    "served": 0.991100715284293,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 14.619874129543328,
+    "fares_less_energy_per_vehicle_day": 494.6655225164195
+  },
+  {
+    "arm": "threshold_steered_waits",
+    "seed": 402,
+    "served": 0.9937827047707467,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 14.732704425054333,
+    "fares_less_energy_per_vehicle_day": 496.33897880475934
+  },
+  {
+    "arm": "threshold_steered_waits",
+    "seed": 403,
+    "served": 0.9889480359705212,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 14.621887638648658,
+    "fares_less_energy_per_vehicle_day": 493.6352262743948
+  },
+  {
+    "arm": "threshold_steered_waits",
+    "seed": 404,
+    "served": 0.9899623827255537,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 14.579975287109447,
+    "fares_less_energy_per_vehicle_day": 494.3265417315242
+  },
+  {
+    "arm": "threshold_steered_waits",
+    "seed": 405,
+    "served": 0.9878075071946606,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 14.622446037660977,
+    "fares_less_energy_per_vehicle_day": 493.05962203687324
+  },
+  {
+    "arm": "threshold",
+    "seed": 401,
+    "served": 0.9975538391017321,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 18.879002426206473,
+    "fares_less_energy_per_vehicle_day": 493.7223858967749
+  },
+  {
+    "arm": "threshold",
+    "seed": 402,
+    "served": 0.9968756569491306,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 18.84091502966108,
+    "fares_less_energy_per_vehicle_day": 493.82137776537
+  },
+  {
+    "arm": "threshold",
+    "seed": 403,
+    "served": 0.9982181313699782,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 18.786177655422744,
+    "fares_less_energy_per_vehicle_day": 494.23518246880093
+  },
+  {
+    "arm": "threshold",
+    "seed": 404,
+    "served": 0.9993529029440061,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 18.753855288567788,
+    "fares_less_energy_per_vehicle_day": 494.98001377975527
+  },
+  {
+    "arm": "threshold",
+    "seed": 405,
+    "served": 0.9990824338916938,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 18.924258453302908,
+    "fares_less_energy_per_vehicle_day": 494.55253993179036
+  },
+  {
+    "arm": "plan_clock_only",
+    "seed": 401,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.187743113530907,
+    "fares_less_energy_per_vehicle_day": 497.67062545789764
+  },
+  {
+    "arm": "plan_clock_only",
+    "seed": 402,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.3660441627731,
+    "fares_less_energy_per_vehicle_day": 497.90300155151266
+  },
+  {
+    "arm": "plan_clock_only",
+    "seed": 403,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.186335991087372,
+    "fares_less_energy_per_vehicle_day": 497.7507925803412
+  },
+  {
+    "arm": "plan_clock_only",
+    "seed": 404,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.150759900268785,
+    "fares_less_energy_per_vehicle_day": 497.9157600997313
+  },
+  {
+    "arm": "plan_clock_only",
+    "seed": 405,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.220655836618022,
+    "fares_less_energy_per_vehicle_day": 497.727724163382
+  },
+  {
+    "arm": "plan_with_prices",
+    "seed": 401,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.216228449499866,
+    "fares_less_energy_per_vehicle_day": 497.64214012192866
+  },
+  {
+    "arm": "plan_with_prices",
+    "seed": 402,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.407998343953732,
+    "fares_less_energy_per_vehicle_day": 497.861047370332
+  },
+  {
+    "arm": "plan_with_prices",
+    "seed": 403,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.22139476793189,
+    "fares_less_energy_per_vehicle_day": 497.71573380349673
+  },
+  {
+    "arm": "plan_with_prices",
+    "seed": 404,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.23187347983822,
+    "fares_less_energy_per_vehicle_day": 497.83464652016175
+  },
+  {
+    "arm": "plan_with_prices",
+    "seed": 405,
+    "served": 1.0,
+    "stranded": 0.0,
+    "energy_cost_per_vehicle_day": 16.218794972714424,
+    "fares_less_energy_per_vehicle_day": 497.7295850272856
+  },
+  {
+    "arm": "fault",
+    "seed": 311,
+    "served": 0.8877228959767174,
+    "ending_soc": 0.2792495478680238
+  },
+  {
+    "arm": "fault",
+    "seed": 312,
+    "served": 0.8858848834422932,
+    "ending_soc": 0.2791858767059508
+  },
+  {
+    "arm": "fault",
+    "seed": 313,
+    "served": 0.887100043373924,
+    "ending_soc": 0.27969314944821355
+  },
+  {
+    "arm": "fault_guarded",
+    "seed": 311,
+    "served": 0.8756025999901653,
+    "ending_soc": 0.3780794278159482
+  },
+  {
+    "arm": "fault_guarded",
+    "seed": 312,
+    "served": 0.8738662887434009,
+    "ending_soc": 0.37750846217740064
+  },
+  {
+    "arm": "fault_guarded",
+    "seed": 313,
+    "served": 0.8750409476382808,
+    "ending_soc": 0.37787844152607436
+  }
+]
+, D={
   "weeks": [
     "2026-03-02",
     "2026-03-09",
@@ -1347,6 +1928,34 @@ const D={
         0.0531,
         0.0511,
         0.0496
+      ],
+      "average": [
+        0.0599,
+        0.0949,
+        0.0754,
+        0.0694,
+        0.0581,
+        0.0506,
+        0.0517,
+        0.0533,
+        0.0513,
+        0.0549,
+        0.0507,
+        0.0726,
+        0.0935,
+        0.0597,
+        0.0674,
+        0.0644,
+        0.0506,
+        0.0834,
+        0.0565,
+        0.0504,
+        0.0479,
+        0.0713,
+        0.0511,
+        0.0563,
+        0.0521,
+        0.0589
       ]
     },
     "24h": {
@@ -1433,6 +2042,34 @@ const D={
         0.0539,
         0.0551,
         0.0582
+      ],
+      "average": [
+        0.0654,
+        0.1057,
+        0.0995,
+        0.0811,
+        0.0661,
+        0.0619,
+        0.051,
+        0.0558,
+        0.055,
+        0.0696,
+        0.0535,
+        0.0796,
+        0.1073,
+        0.0621,
+        0.0696,
+        0.0682,
+        0.0529,
+        0.0898,
+        0.0656,
+        0.0523,
+        0.0475,
+        0.071,
+        0.0527,
+        0.0593,
+        0.0564,
+        0.0633
       ]
     }
   },
@@ -1668,6 +2305,7 @@ function simulate(power,{kind='last week',planner=true,fallback=false,concert=fa
   let depot=[],misses=[],planning=planner;
   for(let t=0;t<DAYS*24;t++){
     const day=Math.floor(t/24),hour=t%24,asked=requests(day,hour,concert),expected=predict(kind,day,hour,concert);
+    if(t===WARMUP*24)out.start_charge=sum(battery);
     const forced=battery.map((_,c)=>c).filter(c=>!depot.includes(c)&&battery[c]<LOW);
     depot.push(...forced);
     let road=battery.map((_,c)=>c).filter(c=>!depot.includes(c)),called=0;
@@ -1697,7 +2335,7 @@ function simulate(power,{kind='last week',planner=true,fallback=false,concert=fa
     out.asked+=asked;out.served+=asked-waiting;out[planner?'planned':'forced']+=called;out.forced+=forced.length;out.charged+=power-left;
     out.hours.push([asked,asked-waiting,road.length,charging,parked]);
   }
-  return out;
+  out.end_charge=sum(battery);return out;
 }
 function payback(keep,change){
   let lead=0,ahead=null;
@@ -1733,11 +2371,11 @@ panel(2,'02',0,'Practice · rush hour',range('Drop in peak requests',0,99,30),dr
     'Error using last week vs. model<br>All hours '+error(a,previous)+' vs. '+error(a,predicted)+'<br><strong>Peak hours '+error(a,previous,2,4)+' vs. '+error(a,predicted,2,4)+'</strong>'];
 },{show:v=>v+'%'});
 panel(3,'03',0,'Chicago · recorded weeks',select('Predict',['1 hour ahead','24 hours ahead'])+range('Week',1,26,1),(h,w)=>{
-  const e=D.errors[h?'24h':'1h'], wins=e.pretrained.map((v,i)=>v<e.trained_here[i]);
-  const strip=wins.map((win,i)=>'<i style="background:'+(win?mint:amber)+';height:'+(w===i+1?100:52)+'%"></i>').join('');
-  const rows=[['Last week',e.last_week,amber],['Local',e.trained_here,blue],['Chronos-2',e.pretrained,mint]];
-  return ['Green marks a Chronos-2 win over the local model. The tall mark is your week.<div class="strip">'+strip+'</div>Week of '+D.weeks[w-1]+ ' · lower error wins'+rows.map(([name,a,c])=>bar(name,a[w-1],Math.max(...rows.flatMap(r=>r[1])),pct(a[w-1]),c)).join(''),
-    'Chronos-2 won <strong>'+wins.filter(Boolean).length+' of 26</strong> weeks against the local model.'];
+  const e=D.errors[h?'24h':'1h'], wins=e.pretrained.map((v,i)=>v<e.trained_here[i]), ties=e.pretrained.filter((v,i)=>v===e.trained_here[i]).length;
+  const strip=wins.map((win,i)=>'<i style="background:'+(win?mint:e.pretrained[i]===e.trained_here[i]?"#eee":amber)+';height:'+(w===i+1?100:52)+'%"></i>').join('');
+  const rows=[['Last week',e.last_week,amber],['8 weeks',e.average,'#dcadff'],['XGBoost',e.trained_here,blue],['Chronos-2',e.pretrained,mint]];
+  return ['Chronos-2 vs. XGBoost · green wins, gold losses, white ties. The tall mark is your week.<div class="strip">'+strip+'</div>Week of '+D.weeks[w-1]+ ' · lower error wins'+rows.map(([name,a,c])=>bar(name,a[w-1],Math.max(...rows.flatMap(r=>r[1])),pct(a[w-1]),c)).join(''),
+    'Chronos-2 vs. XGBoost · <strong>'+wins.filter(Boolean).length+' wins, '+(wins.filter(v=>!v).length-ties)+' losses, '+ties+(ties===1?' tie':' ties')+'</strong>. XGBoost beat the adjusted average in '+e.trained_here.filter((v,i)=>v<e.average[i]).length+' of 26 weeks.'];
 },{show:v=>v+' of 26'});
 panel(4,'04',1,'San Francisco · recorded simulations',select('Depot conditions',['Power limit','Vehicle limit','Spare capacity','Near capacity']),i=>{
   const suffix=['energy_bound','vehicles_bound','slack','edge'][i];
@@ -1747,27 +2385,31 @@ panel(4,'04',1,'San Francisco · recorded simulations',select('Depot conditions'
 },{quiz:{ask:'At a power-limited depot with 1,000 cars, the planner sees every ride request before it happens. Out of 100 riders, how many more get a car?',choices:['About 10','1 or 2','None'],answer:2,why:'With 1,000 cars and too little power, nobody extra gets a ride.'}});
 panel(5,'05',1,'500 cars · choose a schedule',range('Minimum service',98,100,99,0.1)+select('Goal',['Spend less on energy','Maximize fares less energy']),(floor,goal)=>{
   const metric=goal?'fares_less_energy_per_vehicle_day':'energy_cost_per_vehicle_day';
-  const rows=['threshold','threshold_steered_waits','plan_with_prices','plan_clock_only'].map((k,i)=>({...D.policies[k],name:['Plain rule','Clock rule','Price-aware plan','Clock-steered plan'][i]}));
-  const eligible=r=>r.served*100>=floor&&r.stranded===0;
+  const rows=['threshold','threshold_steered_waits','plan_with_prices','plan_clock_only'].map((k,i)=>({ ...D.policies[k],draws:runs.filter(d=>d.arm===k),name:['Plain rule','Clock rule','Price-aware plan','Clock-steered plan'][i]}));
+  const passes=d=>d.served*100>=floor&&d.stranded===0;
+  const eligible=r=>[401,402,403,404,405].every(seed=>r.draws.some(d=>d.seed===seed&&passes(d)))&&r.draws.length===5;
   const best=rows.filter(eligible).sort((a,b)=>(goal?-1:1)*(a[metric]-b[metric]))[0];
-  return ['Target '+floor.toFixed(1)+'% · dollars per car per day'+rows.map(r=>bar(r.name,r.served,1,pct(r.served),eligible(r)?mint:amber)+'<div>$'+r[metric].toFixed(2)+(eligible(r)?' · eligible':' · below target')+'</div>').join(''),
-    'Best eligible average <strong>'+(best?best.name:'Hold')+'</strong>. Only schedules with zero stranded vehicles qualify.'];
+  return ['Each cell is one run of the same week. Gold marks a miss.'+rows.map(r=>
+    '<p><strong>'+r.name+'</strong> · $'+r[metric].toFixed(2)+' per car per day · '+r.draws.filter(passes).length+'/5 passed</p>'+
+    '<div class="draws">'+r.draws.map(d=>'<div style="color:'+(passes(d)?mint:amber)+'">'+d.seed+' '+(passes(d)?'✓':'×')+'<br>'+(100*d.served).toFixed(3)+'%</div>').join('')+'</div>').join(''),
+    'Best eligible choice <strong>'+(best?best.name:'Hold')+'</strong>. All five runs must meet the target before rounding, with no stranded cars. Try 98.7%, then 99%.'];
 },{show:v=>v.toFixed(1)+'%'});
 panel(6,'06',2,'Recorded simulation · automatic fallback',select('Fleet',['1,000 cars','500 cars']),fleet=>{
   const m=D.monitor,size=fleet?'500':'1000',missed=k=>Math.round((1-m[k+size].served)*10000);
   const rows=[['Healthy forecast','sound_',mint],['Broken forecast','fault_',mint],['Broken + fallback','fault_guarded_',amber],['Simple rule all week','threshold_',blue]];
   const top=Math.max(1,...rows.map(r=>missed(r[1]))), more=missed('fault_guarded_')-missed('fault_');
-  return ['Missed rides per 10,000 requests · fewer is better'+rows.map(([n,k,c])=>bar(n,missed(k),top,missed(k).toLocaleString('en-US'),c)).join(''),
-    'The alarm caught <strong>'+m['fault_guarded_'+size].runs_that_fell_back+' of 3</strong> faults. The broken forecast alone cost <strong>'+(missed('fault_')-missed('sound_'))+'</strong> rides per 10,000. Switching cost <strong>'+(more>0?more+' more':more)+'</strong>.'];
-},{quiz:{ask:'In a fleet of 1,000 cars, the forecast breaks. The alarm goes off within eight hours and a simple rule takes over. What happens to riders?',choices:['More get a car','No change','Fewer get a car'],answer:2,why:'With 1,000 cars, the broken forecast did no harm and the switch did. With 500 cars, neither made a difference.'}});
-panel('4b','Take a depot apart',1,'Invented 100-car depot · you run it',range('Charging power',80,250,100,5)+select('Forecast',['Last week','Perfect','Broken'])+'<label><input type="checkbox">Surprise concert on Friday night</label>'+range('Look at',0,167,114),(power,kind,concert,hour)=>{
+  const end=k=>pct(sum(runs.filter(r=>r.arm===k).map(r=>r.ending_soc))/3);
+  return ['Missed rides per 10,000 requests over seven days'+rows.map(([n,k,c])=>bar(n,missed(k),top,missed(k).toLocaleString('en-US'),c)).join(''),
+    'The alarm caught <strong>'+m['fault_guarded_'+size].runs_that_fell_back+' of 3</strong> faults. The broken forecast alone cost <strong>'+(missed('fault_')-missed('sound_'))+'</strong> rides per 10,000. Switching cost <strong>'+(more>0?more+' more':more)+'</strong>.'+(fleet?'':' Ending charge averaged '+end('fault')+' without switching and '+end('fault_guarded')+' with it.')];
+},{quiz:{ask:'In a fleet of 1,000 cars, the forecast breaks. The alarm goes off within eight hours and a simple rule takes over. What happens to riders?',choices:['More get a car','No change','Fewer get a car'],answer:2,why:'With 1,000 cars, service fell after the switch during the seven scored days. With 500 cars, neither made a difference.'}});
+panel('4b','Take a depot apart',1,'Invented 100-car depot · you run it',range('Charging power',80,250,100,5)+select('Forecast',['Last week','Exact demand this hour','Broken'])+'<label><input type="checkbox">Surprise concert on Friday night</label>'+range('Look at',0,167,114),(power,kind,concert,hour)=>{
   const arms=['last week','perfect','broken'], run=simulate(power,{kind:arms[kind],concert}), base=simulate(power,{concert}), best=simulate(power,{kind:'perfect',concert});
   const [asked,served,road,charging,waiting]=run.hours[hour], most=440;
   const cars=[[road,mint],[charging,blue],[waiting,amber]].map(([n,c])=>('<i style="background:'+c+'"></i>').repeat(n)).join('');
   const week='<svg class="week" viewBox="0 0 168 90" preserveAspectRatio="none" role="img" aria-label="Requests each hour for a week. Orange marks riders who did not get a car."><rect x="'+hour+'" width="1" height="90" fill="#fff" opacity=".35"/>'+run.hours.map(([a,s],i)=>'<rect x="'+(i+.1)+'" width=".8" y="'+(90-90*a/most)+'" height="'+90*(a-s)/most+'" fill="'+amber+'"/><rect x="'+(i+.1)+'" width=".8" y="'+(90-90*s/most)+'" height="'+90*s/most+'" fill="'+mint+'"/>').join('')+'</svg><div class="days">'+names.map(n=>'<span>'+n.slice(0,3)+'</span>').join('')+'</div>';
   const calls=run.planned+run.forced, chose=calls?run.planned/calls:0, gain=(share(best)-share(base))*100;
   return ['Riders each hour · orange didn’t get a car'+week+'<strong>'+clock(hour)+'</strong> · '+asked+' people asked, '+served+' got a car<div class="cars" aria-hidden="true">'+cars+'</div><div class="key"><span style="--c:'+mint+'">'+road+' on the road</span><span style="--c:'+blue+'">'+charging+' charging</span><span style="--c:'+amber+'">'+waiting+' parked without power</span></div>',
-    'This week <strong>'+pct(share(run))+'</strong> of riders got a car. The planner made <strong>'+Math.round(chose*100)+'%</strong> of the charging calls. Low batteries made the rest.<br>Swapping last week’s forecast for a perfect one changes service by <strong>'+(gain<0?'−':'+')+Math.abs(gain).toFixed(2)+' points</strong> here.'];
+    'This week <strong>'+pct(share(run))+'</strong> of riders got a car. The planner made <strong>'+Math.round(chose*100)+'%</strong> of the charging calls. Low batteries made the rest.<br>Swapping last week’s forecast for exact demand this hour changes service by <strong>'+(gain<0?'−':'+')+Math.abs(gain).toFixed(2)+' points</strong> here.'];
 },{show:(v,e)=>e.max==='167'?clock(v):v+' rides/h'});
 panel('6b','When would the switch help?',1,'Invented 100-car depot · broken forecast',range('Charging power',80,250,100,5)+range('Check after',1,7,4),(power,duration)=>{
   const rows=[['Healthy forecast','last week',blue],['Broken forecast','broken',mint],['Broken + fallback','broken + fallback',amber],['Simple rule all week','simple rule',blue]].map(([n,k,c])=>[n,simulate(power,ARMS[k]),c]);
@@ -1782,7 +2424,7 @@ panel('6b','When would the switch help?',1,'Invented 100-car depot · broken for
     '<div class="'+(i+1===duration?'selected':'')+'"><small>Day '+(i+1)+'</small><div><i style="'+(v<0?'top:50%;background:'+amber:'bottom:50%;background:'+mint)+';height:'+48*Math.abs(v)/max+'%"></i></div>'+(v>0?'+':'')+v.toLocaleString('en-US')+'</div>').join('')+'</div>';
   const delta=byDay[duration-1],cross=payback(rows[1][1],rows[2][1]);
   return [(cross?'':'<p><strong>Add power until the switch starts to help.</strong></p>')+chart+'Share of requests served over all seven days'+rows.map(([n,r,c])=>bar(n,share(r),1,pct(share(r)),c)).join(''),
-    'By the end of day '+duration+', switching served <strong>'+(delta===0?'the same number of rides':Math.abs(delta).toLocaleString('en-US')+(delta>0?' more':' fewer')+' rides')+'</strong>. '+(cross?'It stays ahead from day '+cross+' through day seven.':'It never builds a lasting lead this week.')+' Weekly service changed by '+change.toFixed(2)+' points.'];
+    'By the end of day '+duration+', switching served <strong>'+(delta===0?'the same number of rides':Math.abs(delta).toLocaleString('en-US')+(delta>0?' more':' fewer')+' rides')+'</strong>. '+(cross?'It stays ahead from day '+cross+' through day seven.':'It never builds a lasting lead this week.')+' Weekly service changed by '+change.toFixed(2)+' points. Ending charge in rides · keep '+rows[1][1].end_charge+' / switch '+rows[2][1].end_charge+'.'];
 },{show:(v,e)=>e.max==='7'?'Day '+v:v+' rides/h'});
 const worthText='Smallest gain that matters, in points';
 const field=(caption,value)=>'<label>'+caption+'<input type="number" min="0" max="100" step="any" inputmode="decimal" value="'+value+'"></label>';

@@ -4,7 +4,7 @@
 
 I’ve worked on motor control, LiDAR perception, EV charging, machine learning, virtual power plants and satellite networks. I’m now exploring how to build and evaluate AI systems.
 
-[All projects](#portfolio) · [AI engineering course](#learn-how-to-build-ai-systems-you-can-trust-enough-to-ship) · [Engineering guides and templates](ai-product-engineering/README.md) · [Writing on product and growth](https://yannickmaurice.substack.com/)
+[Project portfolio](#portfolio) · [AI engineering course](#learn-how-to-build-ai-systems-you-can-trust-enough-to-ship) · [Engineering guides and templates](ai-product-engineering/README.md) · [Writing on product and growth](https://yannickmaurice.substack.com/)
 
 ## Featured projects
 
@@ -15,7 +15,7 @@ I’ve worked on motor control, LiDAR perception, EV charging, machine learning,
 <a href="https://github.com/yannickYamo/depot-twin"><img width="100%" src="gallery/depot.png" alt="Robotaxi depot simulation"></a>
 <p><strong>Can a fleet grow without a grid upgrade?</strong></p>
 <p>Changing dispatch let the simulated depot serve <strong>650 robotaxis instead of 550</strong>. At 500, a fixed charging schedule cost less than the ML forecast-based plan.</p>
-<a href="ai-product-engineering/physical-ai/depot-capacity/README.md">Compare dispatch rules</a> · <a href="https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/depot-twin">Try the forecasting lab</a>
+<a href="ai-product-engineering/physical-ai/depot-capacity/README.md">Compare dispatch rules</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/yannickYamo/Aftermath"><strong>Aftermath</strong></a> · Robotics and policy evaluation<br>
@@ -43,33 +43,11 @@ I’ve worked on motor control, LiDAR perception, EV charging, machine learning,
 </tr>
 </table>
 
+---
+
 ## Portfolio
 
-[AI engineering course](#learn-how-to-build-ai-systems-you-can-trust-enough-to-ship) · [AI and developer tools](#ai-and-developer-tools) · [Robotics, space and infrastructure](#robotics-space-and-infrastructure) · [Product and growth](#product-and-growth) · [Experiments and education](#experiments-and-education)
-
-### Learn how to build AI systems you can trust enough to ship.
-
-🧪 **[AI Product Engineering](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering)**
-
-Pick a lab. Build a model or a checker, try to break it, then decide what you’d ship. Each lab has six experiments you can run offline.
-
-🧾 **[Lab 01 · Can you fool a fact checker with a real quote?](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/receipts)** - [AI agents, grounding, hallucination detection, evals, Python]
-
-Swap the buyer and seller in an acquisition. The quote is real, the claim is false, and my checker lets it through. Try a fix against 339 saved cases and decide which claims need human review.
-
-[![Receipts accepts a claim that reverses who bought whom.](ai-product-engineering/case-studies/receipts/swap.svg)](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/receipts)
-
-[Start Lab 01](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/receipts) · [Explore the original Receipts project](https://github.com/yannickYamo/receipts)
-
-🚐 **[Lab 02 · Would a better forecast get more riders home?](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/depot-twin)** - [machine learning, forecasting, fleet operations, simulation, Python]
-
-I let a robotaxi fleet planner see tomorrow’s ride requests. In one simulation, the share of rides served stayed at 87.72%. Run a 100-car depot, change the charging power and see when a better forecast finally helps.
-
-[![Compare three forecasts over 26 weeks of Chicago ride demand.](ai-product-engineering/case-studies/depot-twin/forecast.svg)](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/depot-twin)
-
-[Start Lab 02](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/depot-twin) · [Download the interactive lab](https://github.com/yannickYamo/yannickYamo/raw/refs/heads/main/ai-product-engineering/case-studies/depot-twin/lab.html) · [Explore the original Depot Twin project](https://github.com/yannickYamo/depot-twin)
-
-[Download both labs and the engineering guides (ZIP)](https://github.com/yannickYamo/yannickYamo/archive/refs/heads/main.zip)
+[AI and developer tools](#ai-and-developer-tools) · [Robotics, space and infrastructure](#robotics-space-and-infrastructure) · [Product and growth](#product-and-growth) · [Experiments and education](#experiments-and-education)
 
 ### AI and developer tools
 
@@ -104,6 +82,34 @@ I let a robotaxi fleet planner see tomorrow’s ride requests. In one simulation
 📐 **[Underneath](https://github.com/yannickYamo/underneath)** - [interactive mathematics, data visualization, React, signal processing, machine learning] - interactive explainers for five everyday algorithms and apps: interact with them and watch the math recompute live, from song recognition and PageRank to image compression, tracking through occlusion, and a small neural network. [Runs in your browser](https://yannickyamo.github.io/underneath/).
 
 🕯️ **[Epitaph](https://github.com/yannickYamo/epitaph)** - [generative art, edge AI, embedded systems, Raspberry Pi] - is an art installation where a language model runs on a small computer that I take away from it piece by piece while it's still thinking, until it dies and a new one is born. You get to watch how much of what a mind says comes from the mind, and how much from the machine shrinking around it.
+
+---
+
+## Learn how to build AI systems you can trust enough to ship.
+
+🧪 **[AI Product Engineering](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering)**
+
+Two hands-on labs. Six experiments each. Run them offline, change the inputs and decide what you’d ship.
+
+🧾 **[Lab 01 · Can you fool a fact checker with a real quote?](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/receipts)** - [AI agents, grounding, hallucination detection, evals, Python]
+
+Swap the buyer and seller in an acquisition. The quote is real, the claim is false, and my checker lets it through. Try a fix against 339 saved cases and decide which claims need human review.
+
+[![Receipts accepts a claim that reverses who bought whom.](ai-product-engineering/case-studies/receipts/swap.svg)](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/receipts)
+
+[Start Lab 01](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/receipts) · [Explore the original Receipts project](https://github.com/yannickYamo/receipts)
+
+🚐 **[Lab 02 · Would a better forecast get more riders home?](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/depot-twin)** - [machine learning, forecasting, fleet operations, simulation, Python]
+
+The cheapest charging rule served 99.03% of requests on average. It missed a 99% target in three of five runs. Change the target and see which schedule you’d trust.
+
+[![Compare four forecasts over 26 weeks of Chicago ride demand.](ai-product-engineering/case-studies/depot-twin/forecast.svg)](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/depot-twin)
+
+[Start Lab 02](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/depot-twin) · [Download the interactive lab](https://github.com/yannickYamo/yannickYamo/raw/refs/heads/main/ai-product-engineering/case-studies/depot-twin/lab.html) · [Explore the original Depot Twin project](https://github.com/yannickYamo/depot-twin)
+
+[Download both labs and the engineering guides (ZIP)](https://github.com/yannickYamo/yannickYamo/archive/refs/heads/main.zip)
+
+---
 
 ## How I lead product and marketing
 

@@ -10,3 +10,9 @@ def error(actual, forecast):
     if not actual or len(actual) != len(forecast) or sum(actual) <= 0:
         raise ValueError('Pair every forecast with an observation and supply positive demand.')
     return sum(abs(a - b) for a, b in zip(actual, forecast)) / sum(actual)
+
+RUNS = json.loads(Path(__file__).with_name('runs.json').read_text())
+
+
+def replays(arm):
+    return [row for row in RUNS if row['arm'] == arm]
