@@ -6,6 +6,14 @@ I’ve worked on motor control, LiDAR perception, EV charging, machine learning,
 
 [All projects](#portfolio) · [Engineering guides and templates](ai-product-engineering/README.md) · [Writing on product and growth](https://yannickmaurice.substack.com/)
 
+## Learn how to build AI systems you can trust enough to ship.
+
+Can you fool a fact checker with a real quote? Swap the buyer and seller in an acquisition and the code still accepts the claim. I built [Receipts](https://github.com/yannickYamo/receipts) to investigate failures like this.
+
+[Explore the engineering guides](ai-product-engineering/README.md) · [See how Receipts performed](https://github.com/yannickYamo/receipts/blob/main/EVALS.md)
+
+## Featured projects
+
 <table>
 <tr>
 <td width="50%" valign="top">
