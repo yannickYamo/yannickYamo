@@ -1,0 +1,7 @@
+id,label,kept
+a,supported,1
+b,supported,0
+c,unsupported,1
+d,unsupported,0
+e,supported,1
+f,supported,0

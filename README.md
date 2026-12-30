@@ -4,13 +4,7 @@
 
 I’ve worked on motor control, LiDAR perception, EV charging, machine learning, virtual power plants and satellite networks. I’m now exploring how to build and evaluate AI systems.
 
-[All projects](#portfolio) · [Engineering guides and templates](ai-product-engineering/README.md) · [Writing on product and growth](https://yannickmaurice.substack.com/)
-
-## Learn how to build AI systems you can trust enough to ship.
-
-Can you fool a fact checker with a real quote? Swap the buyer and seller in an acquisition and the code still accepts the claim. I built [Receipts](https://github.com/yannickYamo/receipts) to investigate failures like this.
-
-[Explore the engineering guides](ai-product-engineering/README.md) · [See how Receipts performed](https://github.com/yannickYamo/receipts/blob/main/EVALS.md)
+[All projects](#portfolio) · [AI engineering course](#learn-how-to-build-ai-systems-you-can-trust-enough-to-ship) · [Engineering guides and templates](ai-product-engineering/README.md) · [Writing on product and growth](https://yannickmaurice.substack.com/)
 
 ## Featured projects
 
@@ -51,7 +45,13 @@ Can you fool a fact checker with a real quote? Swap the buyer and seller in an a
 
 ## Portfolio
 
-[AI and developer tools](#ai-and-developer-tools) · [Robotics, space and infrastructure](#robotics-space-and-infrastructure) · [Product and growth](#product-and-growth) · [Experiments and education](#experiments-and-education)
+[AI engineering course](#learn-how-to-build-ai-systems-you-can-trust-enough-to-ship) · [AI and developer tools](#ai-and-developer-tools) · [Robotics, space and infrastructure](#robotics-space-and-infrastructure) · [Product and growth](#product-and-growth) · [Experiments and education](#experiments-and-education)
+
+### Learn how to build AI systems you can trust enough to ship.
+
+🧪 **[AI Product Engineering](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/receipts)** - [AI agents, grounding, hallucination detection, evals, Python] - Learn how to test an AI research agent before you ship it. In six hands-on experiments, you’ll fool a citation checker with a real quote, test a fix against 339 saved cases and decide which claims need human review.
+
+[Start the course](https://github.com/yannickYamo/yannickYamo/tree/main/ai-product-engineering/case-studies/receipts) · [Download the repository ZIP](https://github.com/yannickYamo/yannickYamo/archive/refs/heads/main.zip) · [Explore the original Receipts project](https://github.com/yannickYamo/receipts)
 
 ### AI and developer tools
 

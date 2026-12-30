@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" role="img" aria-labelledby="title">
+<title id="title">The quote says Northstar will acquire Meridian. The claim says Meridian will acquire Northstar. The code check accepts the claim.</title>
+<rect x="0.5" y="0.5" width="719" height="259" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32" y="42" font-size="19" fill="#191919" text-anchor="start" font-weight="600">The quote is real. The claim is backwards.</text>
+<text x="32" y="98" font-size="16" fill="#5c5c5c" text-anchor="start">Quote</text>
+<rect x="110" y="70" width="130" height="44" rx="6" fill="#257de0" fill-opacity="0.16"/>
+<text x="175" y="98" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Northstar</text>
+<rect x="374" y="70" width="130" height="44" rx="6" fill="#00b894" fill-opacity="0.16"/>
+<text x="439" y="98" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Meridian</text>
+<text x="307" y="98" font-size="16" fill="#191919" text-anchor="middle">will acquire</text>
+<text x="524" y="98" font-size="16" fill="#191919" text-anchor="start">for $42 million</text>
+<text x="32" y="166" font-size="16" fill="#5c5c5c" text-anchor="start">Claim</text>
+<rect x="110" y="138" width="130" height="44" rx="6" fill="#00b894" fill-opacity="0.16"/>
+<text x="175" y="166" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Meridian</text>
+<rect x="374" y="138" width="130" height="44" rx="6" fill="#257de0" fill-opacity="0.16"/>
+<text x="439" y="166" font-size="17" fill="#191919" text-anchor="middle" font-weight="600">Northstar</text>
+<text x="307" y="166" font-size="16" fill="#191919" text-anchor="middle">will acquire</text>
+<text x="524" y="166" font-size="16" fill="#191919" text-anchor="start">for $42 million</text>
+<path d="M32 206H688" stroke="#d9d9d9"/>
+<text x="32" y="236" font-size="16" fill="#5c5c5c" text-anchor="start">Code verdict</text>
+<text x="150" y="236" font-size="16" fill="#191919" text-anchor="start" font-weight="600">ok, claim accepted</text>
+</g></svg>

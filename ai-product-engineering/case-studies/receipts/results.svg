@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="208" viewBox="0 0 720 208" role="img" aria-labelledby="title">
+<title id="title">Without the checker all 59 supported claims are published. With it 43 are published and 16 are removed. Precision is 100% both ways.</title>
+<rect x="0.5" y="0.5" width="719" height="207" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32" y="42" font-size="19" fill="#191919" text-anchor="start" font-weight="600">59 claims from real pages, all supported</text>
+<text x="32" y="87" font-size="16" fill="#191919" text-anchor="start" font-weight="600">No checker</text>
+<rect x="200" y="70" width="460" height="24" fill="#257de0"/>
+<text x="430" y="87" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">59 published</text>
+<text x="32" y="137" font-size="16" fill="#191919" text-anchor="start" font-weight="600">With the checker</text>
+<rect x="200" y="120" width="333.254" height="24" fill="#257de0"/>
+<text x="367.627" y="137" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">43 published</text>
+<rect x="535.254" y="120" width="124.746" height="24" fill="#c9ced6"/>
+<text x="597.627" y="137" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">16 removed</text>
+<text x="32" y="184" font-size="15" fill="#5c5c5c" text-anchor="start">Precision is 100% on both rows. Recall falls from 100% to 72.9%.</text>
+</g></svg>

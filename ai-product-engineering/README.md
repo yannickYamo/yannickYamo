@@ -2,6 +2,17 @@
 
 **How do you know an AI system got better for the people who use it?**
 
+## [Start the course · Can you fool a fact checker with a real quote?](case-studies/receipts/README.md)
+
+Run six Python experiments on grounding, hallucination detection and evaluation design. The course includes 339 saved decisions and runs offline without an API key.
+
+```sh
+# From the repository root with Python 3.10 or later
+python3 ai-product-engineering/case-studies/receipts/run.py
+```
+
+## More experiments
+
 I’m [Yannick Maurice](https://github.com/yannickYamo). I build the systems behind these experiments. Here are three decisions you can check against the evidence, including one where my first recommendation was wrong.
 
 | What looked good | What changed the decision | Try it |

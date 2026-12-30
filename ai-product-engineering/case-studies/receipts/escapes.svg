@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="286" viewBox="0 0 720 286" role="img" aria-labelledby="title">
+<title id="title">First set: 2 of 60 got through. Fresh set: 0 of 60 got through. Attack set: 16 of 40 got through.</title>
+<rect x="0.5" y="0.5" width="719" height="285" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32" y="42" font-size="19" fill="#191919" text-anchor="start" font-weight="600">Where were the unsupported claims stopped?</text>
+<rect x="32" y="63" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="51" y="74" font-size="15" fill="#191919" text-anchor="start">by the code</text>
+<rect x="150" y="63" width="12" height="12" rx="2" fill="#00b894"/>
+<text x="169" y="74" font-size="15" fill="#191919" text-anchor="start">by the reader</text>
+<rect x="282" y="63" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="301" y="74" font-size="15" fill="#191919" text-anchor="start">got through</text>
+<text x="688" y="74" font-size="15" fill="#5c5c5c" text-anchor="end">got through</text>
+<text x="32" y="114" font-size="16" fill="#191919" text-anchor="start" font-weight="600">First set</text>
+<text x="32" y="133" font-size="14" fill="#5c5c5c" text-anchor="start">showed the gap</text>
+<rect x="200" y="104" width="270.333" height="24" fill="#257de0"/>
+<text x="335.167" y="121" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">43</text>
+<rect x="472.333" y="104" width="93" height="24" fill="#00b894"/>
+<text x="518.833" y="121" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">15</text>
+<rect x="567.333" y="104" width="10.6667" height="24" fill="#f47230"/>
+<text x="688" y="121" font-size="17" fill="#191919" text-anchor="end" font-weight="600">2 of 60</text>
+<text x="32" y="176" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Fresh set</text>
+<text x="32" y="195" font-size="14" fill="#5c5c5c" text-anchor="start">same kinds of error</text>
+<rect x="200" y="166" width="226" height="24" fill="#257de0"/>
+<text x="313" y="183" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">36</text>
+<rect x="428" y="166" width="150" height="24" fill="#00b894"/>
+<text x="503" y="183" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">24</text>
+<text x="688" y="183" font-size="17" fill="#191919" text-anchor="end" font-weight="600">0 of 60</text>
+<text x="32" y="238" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Attack set</text>
+<text x="32" y="257" font-size="14" fill="#5c5c5c" text-anchor="start">written to beat it</text>
+<rect x="200" y="228" width="226" height="24" fill="#00b894"/>
+<text x="313" y="245" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">24</text>
+<rect x="428" y="228" width="150" height="24" fill="#f47230"/>
+<text x="503" y="245" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">16</text>
+<text x="688" y="245" font-size="17" fill="#191919" text-anchor="end" font-weight="600">16 of 40</text>
+</g></svg>
