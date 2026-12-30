@@ -2,7 +2,7 @@
 
 I ran the prompts from an open-source sales agent to help me sell Freshdesk against Zendesk. It wrote a comparison a rep could take into a call. Then I tried to check the prices.
 
-My audit flagged **175 details across 109 lines**. None of those lines included a link. If a customer challenged a price, I’d have to find the source myself.
+My audit flagged **175 details across 109 lines**. None of those lines included a link. The agent had written VERIFY on its own work 23 times. If a customer challenged a price, I’d have to find the source myself.
 
 I built [Receipts](https://github.com/yannickYamo/receipts) to check the evidence behind each claim. It caught every unsupported claim on one test and missed 16 on the next. You can run both.
 
