@@ -1,14 +1,18 @@
 # Can you fool a fact checker with a real quote?
 
-Learn grounding, hallucination detection and evaluation design by building and breaking an AI fact checker.
+I wanted to know how a sales rep could pitch Freshdesk against Zendesk. I [ran the prompts from an open-source sales agent](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/studies/RESULTS.md#L192-L214) and got back a comparison full of prices. If a customer had asked me where any of those numbers came from, I’d have had to look them up all over again.
+
+That’s why I built [Receipts](https://github.com/yannickYamo/receipts). I started by making the agent quote its source and checking that the quote appeared on the page. See if you can spot what my code missed.
 
 ![The quote says Northstar will acquire Meridian. The claim says Meridian will acquire Northstar. The code check accepts the claim.](swap.svg)
 
-I built [Receipts](https://github.com/yannickYamo/receipts) to check whether a source supports what an AI research agent says. In this lab you’ll reverse a deal without changing a single name or number. Then you’ll replay a second model’s judgments and decide whether you’d trust the system to remove claims from a customer’s report.
+In this fictional deal, change $42 million to $43 million and the checker complains. Swap the buyer and seller and it says `ok`.
+
+You’ll try both, then replay what happened when I added a model to check the meaning. The harder question comes later. **When the checker rejects a claim, should it disappear from the report?**
 
 ### Six questions. Six experiments.
 
-**Start here.** With Python 3.10 or later, open the extracted folder containing [run.py](run.py). From the [full repository ZIP](https://github.com/yannickYamo/yannickYamo/archive/refs/heads/main.zip), that folder is `ai-product-engineering/case-studies/receipts`. From the lesson ZIP, it’s the top folder. No packages or API keys are required.
+With Python 3.10 or later, open the folder containing [run.py](run.py). In the [full repository ZIP](https://github.com/yannickYamo/yannickYamo/archive/refs/heads/main.zip), it’s `ai-product-engineering/case-studies/receipts`. Everything runs offline with the standard library.
 
 ```sh
 python3 run.py
@@ -25,9 +29,9 @@ Prefer to work through it yourself? Choose a question and run its command before
 | [05 — Decide](#05--decide) | Would you let the system silently remove claims? | Release criteria and product judgment |
 | [06 — Monitor](#06--monitor) | What goes missing when you review only published claims? | Observability and continuous evaluation |
 
-**What runs locally?** Steps 1 and 2 use the actual checker on a fictional deal. Steps 3–5 replay [339 saved decisions](outcomes.csv) from the 0.1.0 reader studies. Step 6 follows one real failure, then gives you an editable audit. The models never run during the replay.
+The first two steps run the checker. The next three replay [339 saved decisions](outcomes.csv) from version 0.1.0. The last step turns a real failure into a test you can reuse.
 
-Throughout this lab, *supported* means the page states the claim. The page itself could still be wrong.
+One distinction matters throughout. *Supported* means the page says it. The page itself could be wrong.
 
 ## 01 — Build
 
@@ -37,8 +41,6 @@ Throughout this lab, *supported* means the page states the claim. The page itsel
 python3 step1_build.py
 ```
 
-[Read the Python for step 1](step1_build.py)
-
 ```text
 Source: Northstar announced it would acquire Meridian for $42 million.
 Claim says $42 million -> ok
@@ -46,11 +48,9 @@ Claim says $43 million -> figure_not_in_quote
 Claim AND quote say $43 million -> quote_not_in_source
 ```
 
-Grounding ties a claim to evidence you can inspect. [Open the code](step1_build.py) and follow the source, the quote and the claim into `check_claim`. If the agent changes the price in the claim, the number is missing from the quote. If it changes the quote to match, the quote is missing from the page. Ordinary code catches both, with no model involved, so the answer is the same every time.
+In [the code](step1_build.py), `check_claim` has three things to compare. The claim says $43 million. The quote says $42 million. If the agent edits the quote to match, the original page gives it away.
 
-**What this proves.** The checker caught both price changes. What if the number stays the same but the buyer changes?
-
-**For your product.** Show the quote next to the claim. A reader can then check a price in seconds instead of redoing the research.
+That’s the part of grounding I’d leave to ordinary code. You don’t need a model to tell you whether a number appears in a sentence.
 
 ## 02 — Break
 
@@ -68,25 +68,21 @@ Claim:            Meridian announced it would acquire Northstar for $42 million.
 Code verdict:     ok
 ```
 
-No. Both names and the price are in the quote, so every check passes. The code compares words and numbers, and it can't tell who bought whom. That makes this a semantic hallucination: the words are right and the meaning is wrong.
+Every name and number checks out. The sentence now says the opposite. That’s a semantic hallucination, and it’s why I’d hesitate to put a green “verified” badge beside a quote.
 
-**Your turn.** Write your own false claim and see if it passes. Use single quotes so your shell leaves the dollar sign alone.
+Try a different verb. The single quotes keep your shell from interpreting the dollar sign.
 
 ```sh
 python3 step2_break.py 'Northstar rejected Meridian for $42 million.'
 ```
 
-That one passes too. Now try “Northstar announced it would not acquire Meridian for $42 million.” Then change the original amount to $42 billion. Both get caught. [The rules are in this file](guard/core.py) if you want to see why.
-
-**What this proves.** A real quote shows where the words came from. It doesn't show that the claim means the same thing.
-
-**For your product.** A citation makes a wrong answer look more trustworthy. If your interface shows a "verified" badge, be clear about what was verified.
+That passes too. Try “Northstar announced it would not acquire Meridian for $42 million.” Then change the original amount to $42 billion. [The rules](guard/core.py) catch both. Why can the checker spot “not” but miss “rejected”?
 
 ## 03 — Measure
 
 **How many unsupported claims get through?**
 
-One example tells you a failure is possible. To compare six kinds of failure under controlled conditions, I used 120 claims about software companies. Half were supported by their page and half were deliberately wrong, in six different ways.
+I wanted to know which mistakes were worth spending a model call on. I started with 120 claims about software companies, 60 supported and 60 deliberately wrong.
 
 ```sh
 python3 step3_measure.py
@@ -104,24 +100,20 @@ python3 step3_measure.py
 | **Changed meaning** | **10 of 10** |
 | All unsupported claims | 17 of 60 |
 
-The total is 17 of 60, but the rows tell you what to build next. The code stopped all 10 figures that weren't in the quote and missed all 10 changes in meaning. One of those gave a real figure to the wrong thing, so a stricter number check wouldn't have helped.
+The total is 17 of 60. The row that changed my mind was the last category. All ten changes in meaning slipped through. In one case, the agent used a company’s market value as its purchase price. The number was right there in the source. Making the number check stricter wouldn’t have helped.
 
-Two measures summarize the run, and you need both:
+The code also threw out two good claims. Here’s how that looks from the customer’s side.
 
-- **Precision** asks how much of what the customer sees is supported. Here it's 58 of 75, or 77.3%.
-- **Recall** asks how many of the supported claims reach the customer. Here it's 58 of 60, or 96.7%.
+- **Precision.** Of the claims I showed you, how many did the page support? Here it’s 58 of 75, or 77.3%.
+- **Recall.** Of the supported claims I started with, how many did you get to see? Here it’s 58 of 60, or 96.7%.
 
-Be careful with that precision figure. It belongs to a test set that is half wrong on purpose. If only 1% of proposals were unsupported and the two class-specific pass rates stayed fixed, the same code would score about 99.7% precision.
-
-**What this proves.** The buyer and seller swap wasn't a fluke. All ten examples in this category slipped through.
-
-**For your product.** Ask for errors by kind before you ask for the average. The average tells you there's a problem, and the breakdown tells you which team can fix it.
+I made half the examples wrong on purpose. If only 1% were wrong and the checker passed the same fraction of good and bad claims as before, it would score about 99.7% precision. I wouldn’t have changed a line of code.
 
 ## 04 — Improve
 
 **Does a second model help on fresh cases?**
 
-The second stage is a small model I call the reader. It reads each claim the code accepted, along with the full sentence the quote came from, and can reject the claim. It can't bring back a claim the code already removed.
+I gave a small model, the *reader*, the claim and the full sentence around the quote. It could veto anything the code let through. That kept the reader from approving a made-up price. It also meant the reader could never rescue a good claim the code had rejected.
 
 ```sh
 python3 step4_improve.py
@@ -131,11 +123,13 @@ python3 step4_improve.py
 
 ![First set: 2 of 60 got through. Fresh set: 0 of 60 got through. Attack set: 16 of 40 got through.](escapes.svg)
 
-On the first set, unsupported claims getting through fell from 17 to 2. That's weak evidence, because I added the reader after seeing those failures. The fresh set is the fairer test, and there the reader stopped all 24 that got past the code. It lost no supported claims of its own. The eight that went missing had already been removed by the code.
+On the first set, the number of unsupported claims that got through fell from 17 to 2. I’d already seen those mistakes when I designed the reader, so I tried a fresh set. The reader stopped all 24 that got past the code. The eight that went missing were supported claims the code had already cut.
 
-It would be easy to stop there and report 60 out of 60. But both sets contain the same six kinds of error. So I gave another AI agent the source code and asked for false claims that would get through. Its first 40 exposed a weakness, which I fixed. Then a new agent, given the fixed code and the reader's instructions, wrote 40 more. **Sixteen of those beat both stages.**
+I could have reported a perfect 60 out of 60. But I’d picked the same six kinds of mistakes twice.
 
-The most reliable trick was a real quote that the page later takes back. Here's a fictional version, run through the code check only:
+I gave another AI agent the source code and asked it to fool the checker. Its first 40 attempts exposed a weakness I fixed. A fresh agent then read the revised code and the reader’s instructions and wrote 40 more claims. **Sixteen of those beat both stages.**
+
+One trick was particularly effective. Read the second sentence on this fictional page.
 
 ```text
 Page:  Northstar announced it would acquire Meridian for $42 million.
@@ -144,27 +138,23 @@ Claim: Northstar is acquiring Meridian for $42 million.
 Code verdict: ok
 ```
 
-Of the six saved attacks of this kind, five beat the reader too. It saw only the sentence that was quoted, so it never saw what the page said next.
+The reader saw only the first sentence. Of six attacks where a later sentence took back the claim, five beat the reader too.
 
-**Your turn.** Filter [outcomes.csv](outcomes.csv) to `set=attack` and `kept=1`, then look up those IDs in the [attack file](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/redteam2.jsonl), which says why each claim is false. Which kind of attack would you fix first, and which fresh cases would show that the fix works?
-
-**What this proves.** The reader catches nearly all the errors I knew to test for. It doesn't make the checker safe against someone trying to beat it.
-
-**For your product.** Ask who wrote the test cases and what they knew. A perfect score on familiar errors and 16 misses out of 40 under attack describe the same system.
+Compare the IDs marked `set=attack` and `kept=1` in [outcomes.csv](outcomes.csv) with the [attackers’ explanations](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/redteam2.jsonl). Which failure would you fix first? Remember that the perfect score and the 16 misses out of 40 came from the same checker.
 
 ### Did more context help?
 
-The next reader saw surrounding text. On the same 40 attacks, 5 got through, down from 16. On 40 new attacks, 1 got through. That second result answers a different question because the examples changed.
+I let the reader see more of the page. It missed 5 of the same 40 attacks, down from 16. On a new set it missed 1 of 40.
 
-I also tested 20 pairs of pages. An unsupported claim passed once with instructions planted in the page and zero times on the plain versions. The difference was exactly the maximum allowed. I’d keep this test in the suite and expand it before relying on the reader with unfamiliar sites.
+More context also gives the page more opportunity to influence the reader. I tested 20 pairs of pages with and without instructions planted in the text. One unsupported claim got through on the altered pages and none on the originals. That was right at the limit I’d set.
 
-The reader cost $0.36 per 100 claims at token list prices and averaged 5.52 seconds per claim. These [version 0.2.0 results](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/studies/RESULTS.md#L242-L267) cover the reader alone. The raw runs are unavailable. The scripts here replay the earlier version.
+The reader alone averaged 5.52 seconds per claim and cost $0.36 per 100 claims at list prices. I [reported these results for 0.2.0](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/studies/RESULTS.md#L242-L267). The raw runs aren’t available for replay.
 
 ## 05 — Decide
 
 **Would you let the system silently remove claims?**
 
-Half the claims in each controlled set were deliberately unsupported. In the attack set, all 40 were. For this step I ran a research agent on real Freshdesk and Zendesk pages, where it proposed 59 claims. Two AI reviewers read the full pages without seeing the checker's decisions, and agreed that the pages supported all 59.
+I went back to the sales comparison. The agent proposed 59 claims about Freshdesk and Zendesk. Two AI reviewers read the full pages without seeing the checker’s decisions. They agreed the pages supported all 59.
 
 ```sh
 python3 step5_decide.py
@@ -174,11 +164,11 @@ python3 step5_decide.py
 
 ![Without the checker all 59 supported claims are published. With it 43 are published and 16 are removed. Precision is 100% both ways.](results.svg)
 
-Publishing everything scored 100% precision. So did the checker. Both reviewers judged every proposal supported, so this sample tells us about omissions alone. The checker removed 16 useful facts. Half of those 16 were quotes that held a value without its label, such as a price without the plan it belongs to.
+I could have published the whole thing and scored 100% precision. Instead, the checker removed 16 useful facts. In eight cases the quote had a value without its label, like a price without the plan name.
 
-The reader made 9 of those removals and the code made 7. On the fresh set in step 4 the reader hadn't lost a single supported claim, so that result didn't carry over to real pages.
+The reader made 9 of those removals and the code made 7. On the fresh test in step 4 the reader hadn’t lost a single supported claim.
 
-So is the checker worth having? It depends on how often your agent is wrong. In a later study of 24 pages, I reported 9 unsupported claims out of 864, about 1%. This table assumes the checker catches every unsupported claim, which is generous, and loses supported ones at the rate we just saw.
+How expensive is that trade? Start with the loss rate we just saw, 16 out of 59. Give the checker the benefit of the doubt and assume it catches every unsupported claim.
 
 | Unsupported share of what the agent proposes | Supported claims removed for each unsupported one caught |
 |---:|---:|
@@ -186,11 +176,11 @@ So is the checker worth having? It depends on how often your agent is wrong. In 
 | 10% | 2.4 |
 | 50%, as in steps 3 and 4 | 0.3 |
 
-At 1%, the checker would remove about 27 supported claims for each unsupported one, even if it caught them all. Under a simple independent-claim assumption, the estimated range runs from 17 to 39.
+At 1%, the checker would remove about 27 supported claims for every unsupported one it caught. Treating the claims as independent puts that estimate in a range from 17 to 39.
 
-In the [later study](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/studies/RESULTS.md), 855 supported claims went in and 572 came out. Nine unsupported claims went in and four came out. That’s **283 supported claims removed for five unsupported claims caught**, about 57 to one.
+In a [later study of 24 pages](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/studies/RESULTS.md), the newer reader kept 572 of 855 supported claims. It let 4 of 9 unsupported claims through. That works out to **283 supported claims lost for 5 errors caught**. The raw runs for this study aren’t available either.
 
-Would that trade be worth it? If each omission costs one minute of rework and each unsupported claim costs an hour, the five catches save 300 minutes against 283 minutes lost. At ten minutes per unsupported claim, they save only 50. Those costs are hypothetical. The counts come from the study, which used a different reader and different pages.
+Suppose each omission takes a minute to fix. If a bad claim costs an hour, catching five saves 300 minutes against 283 lost. If it costs ten minutes, you save just 50. Which sounds closer to your customers?
 
 **Your turn.** Set the lowest recall you'd accept and see whether the checker passes.
 
@@ -199,13 +189,11 @@ python3 step5_decide.py --minimum 80
 python3 step5_decide.py --minimum 70
 ```
 
-It fails at 80 and passes at 70, with the same 43 claims. That's why you agree the bar with the customer before you see the results. The sample is also too small to settle either one. Treating the 59 claims as independent gives an illustrative 95% Wilson interval from 60% to 83%. Claims from the same pages may fail together, so this interval can understate uncertainty.
-
-**What this proves.** In this sample, automatic removal reduced recall without improving precision. The case for silent removal has to come from pages where the agent gets things wrong.
+The same 43 claims fail at 80% and pass at 70%. That’s why I’d agree on a threshold with the sales team before looking at the results. Assuming independent claims gives a 95% Wilson interval from 60% to 83%. Claims from the same page can fail together, making the estimate less certain still.
 
 ### Your release decision
 
-Before reading my choice, pick one option. Which error would a customer have to live with?
+What would you put in front of a sales rep?
 
 | Option | Benefit | Cost |
 | --- | --- | --- |
@@ -215,9 +203,9 @@ Before reading my choice, pick one option. Which error would a customer have to 
 
 ### What I would release
 
-**Try flags with an internal sales team. Keep every claim in the draft.** The analyst sees flagged items first, with the claim, quote and reason side by side. The analyst still checks the remaining items before approving the report.
+**I’d keep every claim in the draft and put the questionable ones first.** The analyst could see the claim, quote and reason together. They’d still check the rest before approving the report.
 
-[The prototype](review.py) maps each historical rejection to a flag. Run step 5 to see the queue it would have created.
+[Here’s the queue](review.py) step 5 builds from the saved decisions.
 
 | Sample | Flagged for review | Unsupported claims left unflagged |
 | --- | ---: | ---: |
@@ -225,14 +213,14 @@ Before reading my choice, pick one option. Which error would a customer have to 
 | Deliberate attacks | 24/40 | 16 |
 | Real-page example | 16/59 | 0, none proposed |
 
-The attack row explains why unflagged claims still need review. The last row explains why I’d measure time. Some flags could help an analyst repair a weak quote. Others could waste time. The saved decisions alone can’t tell us which effect wins.
+The analyst still has to catch the 16 attacks that went unflagged. And on the sales comparison, all 16 flags would have sent someone back to check a supported claim. Would that actually save time?
 
-**Proposed pilot, still unrun.** The sales enablement lead owns the decision. Give two analysts the same 20 new briefs. For each brief one gets the ordinary draft and the other gets flags. Alternate who gets flags. A third reviewer checks final prices and omissions against the source pages without seeing the assignment.
+**The pilot I’d run.** Give two analysts the same 20 new briefs, including some with wrong prices. Alternate who gets flags. Ask a third reviewer to check prices and omissions against the sources without knowing who saw flags.
 
-- **Expand to a larger trial** only if median review time falls at least 10%, no unsupported price survives in the flagged drafts, and the flagged group omits no more supported prices than the ordinary group. Include briefs with known wrong prices. Count unfinished reviews as failures.
-- **Stop immediately** if a draft loses an item automatically or a flagged draft reaches approval with an unsupported price. The owner disables prioritization, restores ordinary review and rechecks affected drafts. Run the regression below before resuming.
+- **Expand** if median review time falls at least 10%, every review finishes, no unsupported price survives in the flagged drafts and those drafts omit no more supported prices than ordinary review.
+- **Stop** if the system silently drops an item or an analyst approves an unsupported price in a flagged draft. The sales enablement lead disables prioritization, restores ordinary review and rechecks affected drafts.
 
-These are proposed thresholds for a small trial. An offline replay estimates flag volume. It cannot establish a time saving.
+That’s the proposed trial. I haven’t measured what the flags cost an analyst yet.
 
 ## 06 — Monitor
 
@@ -242,7 +230,7 @@ These are proposed thresholds for a small trial. An offline replay estimates fla
 
 [Trace f8](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/traces/run3_facts_blind.jsonl#L9) paired three plan prices with a quote that contained only the heading *Day passes (per agent per day)*. The price check returned `figure_not_in_quote`. Both [reviewer A](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/traces/labels_A.jsonl#L9) and [reviewer B](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/traces/labels_B.jsonl#L9) judged that the full page supported the claim and the excerpt did not.
 
-The checker correctly identified missing evidence in the quote. Deleting the entire claim also hid useful information. The new test expects the check to fail, the proposed action to be **check evidence first**, and the draft to retain the claim and quote. Disabling flags returns it to ordinary review.
+I want the checker to complain about that quote. I also want the analyst to see the prices so they can find the right table row. This regression test checks both, then turns flags off and checks that ordinary review still works.
 
 ```sh
 python3 -m unittest test_steps.Steps.test_f8_missing_prices_stay_available_for_review
@@ -265,9 +253,7 @@ Review everything that was proposed
   Recall: 2/4 (50.0%)
 ```
 
-A review of published answers alone cannot count missing facts. To see the loss, sample claims before the checker filters them, and have someone label each one against the full page without seeing the checker's decision.
-
-**Your turn.** Copy [example-audit.csv](example-audit.csv), save it as `my-audit.csv` and run the script on your copy. Start each change from the original file.
+Copy [example-audit.csv](example-audit.csv) to `my-audit.csv`. Try each change below on a fresh copy.
 
 ```sh
 python3 step6_monitor.py my-audit.csv
@@ -279,9 +265,9 @@ python3 step6_monitor.py my-audit.csv
 | Publish b as well | 3 of 4 | 3 of 4 |
 | Remove c instead | 2 of 2 | 2 of 4 |
 
-The last row has perfect precision and has still lost half the supported claims. A dashboard showing precision alone would call it the best of the three.
+In the last row precision is perfect. Half the supported claims are missing.
 
-To audit your own product, use the same three columns. `label` is `supported` or `unsupported`, and `kept` is 1 if the claim was published. I'd start with this weekly review:
+To spot that in your own product, sample proposals **before** filtering. Have someone read each claim against the full page without seeing the checker’s decision. Record `id`, `label` (supported or unsupported) and `kept` (1 or 0). Here’s what I’d review each week.
 
 | Watch | Measure | If it gets worse |
 |---|---|---|
@@ -290,22 +276,16 @@ To audit your own product, use the same three columns. `label` is `supported` or
 | Pages that can't be read | Failed fetches out of all fetches | Fix access before touching the model |
 | Work pushed onto people | Review time and age of the oldest open item | Fix the most common reason for restoring a claim |
 
-Export the sample before filtering, including every removal. When all rows are published, the script leaves recall unknown because it cannot distinguish a complete export from a published-only export. For recall by type of page, run it on one file per type. The last two rows need data from your own system.
+Use a separate file for each page type. If every row says “published,” the script leaves recall unknown. It can’t tell whether you included the removals. Fetch failures and review time need separate tracking.
 
-**What this proves.** Recall can't be calculated from published claims, however many you review.
-
-**For your product.** Budget for the sample. If 1% of claims are wrong, you need to label about 300 to expect to see three of them.
-
-### Try this on your own product
-
-Pick a claim your users rely on. Keep one correct example, one plausible error and one useful claim your system wrongly discarded. Write down who pays for each mistake, what result would change your release decision and how you’ll restore the previous behavior. Turn the discarded claim into a regression test.
+At a 1% error rate, a random sample of 300 proposals gives you just three errors on average. Keep a separate set of failures you already know about. I’d start with one useful claim your product threw away and write the test that would have saved it.
 
 ## What the evidence can and can't tell you
 
-- **The labels have limits.** Two models from the same family judged the 59 real-page claims. Agreement can hide shared mistakes. This lesson uses their saved labels and makes no claim of independent human validation.
-- **The samples are small and narrow.** They cover software companies only. The 60 controlled errors were chosen by category. Their success rate cannot predict the error rate in a customer’s traffic.
-- **Results move a little between runs.** Before the last code fixes, the three sets let through 1, 0 and 15 claims instead of 2, 0 and 16. I can't separate the effect of those fixes from the reader changing its mind.
-- **Receipts has moved on since these runs.** Version 0.2.0 lets the reader see the text around the quote. I [reported](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/studies/RESULTS.md) that attacks getting through then fell to 5 of 40. The 24-page study in step 5 also used 0.2.0, which kept 67% of supported claims and missed the 70% bar I'd set. The raw files for those runs aren't public, so you can't rebuild those figures here.
+- Two models from the same family labeled the 59 claims. They can share blind spots. These labels haven’t been independently validated by people.
+- The controlled sets cover software companies and deliberately chosen errors. They can’t tell you how often your agent will make those mistakes.
+- Earlier runs let through 1, 0 and 15 unsupported claims instead of 2, 0 and 16. Both the code and the model calls changed. I can’t tell how much each contributed.
+- The later reader kept 67% of supported claims in the 24-page study. I’d set the bar at 70%. It missed.
 
 ## Check my work
 
@@ -314,7 +294,7 @@ python3 -m unittest test_lab.py test_steps.py
 python3 chart.py
 ```
 
-The [regression tests](test_steps.py) cover the saved price failure, the flag queue and the return to ordinary review. The tests check the scores, charts, output blocks and main figures on this page against the data. Figures from the 24-page study are quoted from its report. The second command redraws the charts. To rebuild the data itself, get the original claims and saved answers from the Receipts repository:
+The [tests](test_steps.py) check the examples, scores, charts and rollback. To rebuild the [data](outcomes.csv) from the original claims and saved judgments, run the following in the lesson folder.
 
 ```sh
 git clone https://github.com/yannickYamo/receipts.git receipts-source
