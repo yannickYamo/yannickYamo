@@ -1,5 +1,7 @@
 # The demo works. Would you ship it?
 
+[Lab 01 · Test a fact checker](case-studies/receipts/README.md) · [Lab 02 · Run a robotaxi depot](case-studies/depot-twin/README.md)
+
 I ran the prompts from an open-source sales agent to help me sell Freshdesk against Zendesk. It wrote a comparison a rep could take into a call. Then I tried to check the prices.
 
 My audit flagged **175 details across 109 lines**. None of those lines included a link. The agent had written VERIFY on its own work 23 times. If a customer challenged a price, I’d have to find the source myself.
@@ -37,6 +39,31 @@ The replay uses saved judgments from the original reader. The later study used a
 I replayed the prompts from the [Awesome LLM Apps sales agent](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/4b2ac4a47c063bd30402b1a49181a0b4d6bd978b/advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) with Claude Sonnet and Claude Code search, skipping the image stage. This was one adapted run. A missing link tells us how hard a detail is to verify. It says nothing about whether the detail is correct.
 
 The [audit](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/baseline/AUDIT.json) counted pattern matches including quotes, attributions, prices and dates. A manual review of 40 sampled matches found 32 checkable facts, 28 distinct. The [replay method](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/baseline/run.py) is public. The original comparison is unpublished.
+
+## [Lab 02 · Would a better forecast get more riders home?](case-studies/depot-twin/README.md)
+
+If I send a robotaxi back to charge now, will someone need it in ten minutes? I built [Depot Twin](https://github.com/yannickYamo/depot-twin) to see how those decisions play out across a fleet.
+
+[Download the interactive lab](https://github.com/yannickYamo/yannickYamo/raw/refs/heads/main/ai-product-engineering/case-studies/depot-twin/lab.html) and open the HTML file in your browser. Run a 100-car depot, add a Friday night concert and see how many people get a ride. Then break the forecast and decide whether to let a backup rule take over.
+
+[![Compare last week’s forecast, a locally trained model and Chronos-2 over 26 weeks in Chicago.](case-studies/depot-twin/forecast.svg)](case-studies/depot-twin/README.md)
+
+Prefer Python? From the repository root, run all six experiments offline with Python 3.10 or later.
+
+```sh
+python3 ai-product-engineering/case-studies/depot-twin/run.py
+```
+
+[Build](case-studies/depot-twin/step1_build.py) · [Break](case-studies/depot-twin/step2_break.py) · [Measure](case-studies/depot-twin/step3_measure.py) · [Improve](case-studies/depot-twin/step4_improve.py) · [Decide](case-studies/depot-twin/step5_decide.py) · [Monitor](case-studies/depot-twin/step6_monitor.py) · [Review your own results](case-studies/depot-twin/review.py)
+
+### Release review
+
+| What I wanted to know | What I found | Try it |
+| --- | --- | --- |
+| Which forecast won? | Chronos-2 beat the local model in 23 of 26 Chicago weeks at one hour ahead. I haven’t tested it in the depot. | [Compare weeks](case-studies/depot-twin/step3_measure.py) |
+| Could a perfect forecast help? | In a separate power-limited simulation, all four forecasts served 87.72% of requests. | [Change the charging power](case-studies/depot-twin/depot.py) |
+| Did the fallback help? | At 1,000 cars, switching cost 121 rides per 10,000 requests. | [Replay the fault](case-studies/depot-twin/step6_monitor.py) |
+| What would I pilot? | Alert the operator and test the backup in parallel. Automatic switching stays off. | [Read the lesson](case-studies/depot-twin/README.md) |
 
 ## More experiments
 

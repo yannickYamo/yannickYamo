@@ -1,0 +1,386 @@
+{
+  "weeks": [
+    "2026-03-02",
+    "2026-03-09",
+    "2026-03-16",
+    "2026-03-23",
+    "2026-03-30",
+    "2026-04-06",
+    "2026-04-13",
+    "2026-04-20",
+    "2026-04-27",
+    "2026-05-04",
+    "2026-05-11",
+    "2026-05-18",
+    "2026-05-25",
+    "2026-06-01",
+    "2026-06-08",
+    "2026-06-15",
+    "2026-06-22",
+    "2026-06-29",
+    "2026-07-06",
+    "2026-07-13",
+    "2026-07-20",
+    "2026-07-27",
+    "2026-08-03",
+    "2026-08-10",
+    "2026-08-17",
+    "2026-08-24"
+  ],
+  "errors": {
+    "1h": {
+      "last_week": [
+        0.06,
+        0.1168,
+        0.1707,
+        0.0978,
+        0.0854,
+        0.0707,
+        0.0632,
+        0.0655,
+        0.0648,
+        0.0886,
+        0.0842,
+        0.0794,
+        0.1085,
+        0.0995,
+        0.0821,
+        0.0772,
+        0.0779,
+        0.1015,
+        0.1186,
+        0.0996,
+        0.0625,
+        0.0759,
+        0.0884,
+        0.0682,
+        0.0679,
+        0.0671
+      ],
+      "trained_here": [
+        0.0527,
+        0.0649,
+        0.0722,
+        0.0545,
+        0.0565,
+        0.0512,
+        0.0557,
+        0.0543,
+        0.0547,
+        0.0583,
+        0.0494,
+        0.0601,
+        0.0623,
+        0.0654,
+        0.061,
+        0.0577,
+        0.0562,
+        0.079,
+        0.0681,
+        0.0584,
+        0.0466,
+        0.062,
+        0.0577,
+        0.0531,
+        0.0551,
+        0.054
+      ],
+      "pretrained": [
+        0.0491,
+        0.0714,
+        0.0616,
+        0.0565,
+        0.055,
+        0.0439,
+        0.0497,
+        0.0487,
+        0.0476,
+        0.0521,
+        0.0485,
+        0.0559,
+        0.057,
+        0.054,
+        0.0601,
+        0.057,
+        0.0471,
+        0.0737,
+        0.058,
+        0.0491,
+        0.0428,
+        0.0591,
+        0.0522,
+        0.0531,
+        0.0511,
+        0.0496
+      ]
+    },
+    "24h": {
+      "last_week": [
+        0.06,
+        0.1168,
+        0.1707,
+        0.0978,
+        0.0854,
+        0.0707,
+        0.0632,
+        0.0655,
+        0.0648,
+        0.0886,
+        0.0842,
+        0.0794,
+        0.1085,
+        0.0995,
+        0.0821,
+        0.0772,
+        0.0779,
+        0.1015,
+        0.1186,
+        0.0996,
+        0.0625,
+        0.0759,
+        0.0884,
+        0.0682,
+        0.0679,
+        0.0671
+      ],
+      "trained_here": [
+        0.0563,
+        0.1035,
+        0.0888,
+        0.0736,
+        0.0729,
+        0.0603,
+        0.0632,
+        0.058,
+        0.0511,
+        0.0742,
+        0.0572,
+        0.0713,
+        0.0717,
+        0.0683,
+        0.0688,
+        0.0699,
+        0.0634,
+        0.0887,
+        0.0736,
+        0.062,
+        0.0492,
+        0.0668,
+        0.0672,
+        0.0583,
+        0.0557,
+        0.0617
+      ],
+      "pretrained": [
+        0.0503,
+        0.1112,
+        0.067,
+        0.0682,
+        0.0638,
+        0.0465,
+        0.0498,
+        0.0538,
+        0.0498,
+        0.0628,
+        0.0518,
+        0.0663,
+        0.0899,
+        0.0599,
+        0.0654,
+        0.0596,
+        0.054,
+        0.0814,
+        0.067,
+        0.0549,
+        0.0488,
+        0.0605,
+        0.0503,
+        0.0539,
+        0.0551,
+        0.0582
+      ]
+    }
+  },
+  "constraints": {
+    "perfect_foresight_slack": {
+      "served": 1.0,
+      "reserve_vehicles": 0.0
+    },
+    "perfect_foresight_edge": {
+      "served": 0.9987,
+      "reserve_vehicles": 0.0
+    },
+    "perfect_foresight_energy_bound": {
+      "served": 0.8772,
+      "reserve_vehicles": 0.0
+    },
+    "perfect_foresight_vehicles_bound": {
+      "served": 0.992,
+      "reserve_vehicles": 0.0
+    },
+    "model_slack": {
+      "served": 1.0,
+      "reserve_vehicles": 50.2305
+    },
+    "model_edge": {
+      "served": 0.9987,
+      "reserve_vehicles": 70.3227
+    },
+    "model_energy_bound": {
+      "served": 0.8772,
+      "reserve_vehicles": 100.461
+    },
+    "model_vehicles_bound": {
+      "served": 0.9918,
+      "reserve_vehicles": 64.295
+    },
+    "last_week_slack": {
+      "served": 1.0,
+      "reserve_vehicles": 63.6716
+    },
+    "last_week_edge": {
+      "served": 0.9987,
+      "reserve_vehicles": 89.1403
+    },
+    "last_week_energy_bound": {
+      "served": 0.8772,
+      "reserve_vehicles": 127.3433
+    },
+    "last_week_vehicles_bound": {
+      "served": 0.9922,
+      "reserve_vehicles": 81.4997
+    },
+    "broken_feed_slack": {
+      "served": 1.0,
+      "reserve_vehicles": 0.0
+    },
+    "broken_feed_edge": {
+      "served": 0.9987,
+      "reserve_vehicles": 0.0
+    },
+    "broken_feed_energy_bound": {
+      "served": 0.8772,
+      "reserve_vehicles": 0.0
+    },
+    "broken_feed_vehicles_bound": {
+      "served": 0.9918,
+      "reserve_vehicles": 0.0
+    }
+  },
+  "policies": {
+    "threshold": {
+      "served": 0.9982,
+      "cost_per_kwh": 0.1956,
+      "energy_cost_per_vehicle_day": 18.8368,
+      "fares_less_energy_per_vehicle_day": 494.2623,
+      "stranded": 0.0
+    },
+    "threshold_steered": {
+      "served": 0.9457,
+      "cost_per_kwh": 0.1754,
+      "energy_cost_per_vehicle_day": 15.9727,
+      "fares_less_energy_per_vehicle_day": 470.1298,
+      "stranded": 0.0
+    },
+    "threshold_steered_waits": {
+      "served": 0.9903,
+      "cost_per_kwh": 0.153,
+      "energy_cost_per_vehicle_day": 14.6354,
+      "fares_less_energy_per_vehicle_day": 494.4052,
+      "stranded": 0.0
+    },
+    "plan": {
+      "served": 1.0,
+      "cost_per_kwh": 0.1965,
+      "energy_cost_per_vehicle_day": 19.1273,
+      "fares_less_energy_per_vehicle_day": 494.8886,
+      "stranded": 0.0
+    },
+    "plan_with_prices": {
+      "served": 1.0,
+      "cost_per_kwh": 0.1675,
+      "energy_cost_per_vehicle_day": 16.2593,
+      "fares_less_energy_per_vehicle_day": 497.7566,
+      "stranded": 0.0
+    },
+    "plan_clock_only": {
+      "served": 1.0,
+      "cost_per_kwh": 0.1671,
+      "energy_cost_per_vehicle_day": 16.2223,
+      "fares_less_energy_per_vehicle_day": 497.7936,
+      "stranded": 0.0
+    }
+  },
+  "control": {
+    "plan_with_prices_500": {
+      "forced_call_share": 0.0493,
+      "quota_at_ceiling_share": 0.956
+    },
+    "plan_with_prices_1000": {
+      "forced_call_share": 1.0,
+      "quota_at_ceiling_share": 1.0
+    }
+  },
+  "monitor": {
+    "sound_500": {
+      "served": 1.0,
+      "stranded": 0.0,
+      "runs_that_fell_back": 0,
+      "hours_to_fall_back_worst": null
+    },
+    "sound_1000": {
+      "served": 0.8869,
+      "stranded": 0.0,
+      "runs_that_fell_back": 0,
+      "hours_to_fall_back_worst": null
+    },
+    "sound_guarded_500": {
+      "served": 1.0,
+      "stranded": 0.0,
+      "runs_that_fell_back": 0,
+      "hours_to_fall_back_worst": null
+    },
+    "sound_guarded_1000": {
+      "served": 0.8869,
+      "stranded": 0.0,
+      "runs_that_fell_back": 0,
+      "hours_to_fall_back_worst": null
+    },
+    "fault_500": {
+      "served": 1.0,
+      "stranded": 0.0,
+      "runs_that_fell_back": 0,
+      "hours_to_fall_back_worst": null
+    },
+    "fault_1000": {
+      "served": 0.8869,
+      "stranded": 0.0,
+      "runs_that_fell_back": 0,
+      "hours_to_fall_back_worst": null
+    },
+    "fault_guarded_500": {
+      "served": 1.0,
+      "stranded": 0.0,
+      "runs_that_fell_back": 3,
+      "hours_to_fall_back_worst": 8.0
+    },
+    "fault_guarded_1000": {
+      "served": 0.8748,
+      "stranded": 0.0,
+      "runs_that_fell_back": 3,
+      "hours_to_fall_back_worst": 8.0
+    },
+    "threshold_500": {
+      "served": 1.0,
+      "stranded": 0.0,
+      "runs_that_fell_back": 0,
+      "hours_to_fall_back_worst": null
+    },
+    "threshold_1000": {
+      "served": 0.8893,
+      "stranded": 0.0,
+      "runs_that_fell_back": 0,
+      "hours_to_fall_back_worst": null
+    }
+  }
+}
