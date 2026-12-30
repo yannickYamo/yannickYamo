@@ -154,7 +154,7 @@ The reader alone averaged 5.52 seconds per claim and cost $0.36 per 100 claims a
 
 **Would you let the system silently remove claims?**
 
-I went back to the sales comparison. The agent proposed 59 claims about Freshdesk and Zendesk. Two AI reviewers read the full pages without seeing the checker’s decisions. They agreed the pages supported all 59.
+I gave the same Freshdesk and Zendesk request to the research agent inside Receipts, which works from pages it has fetched. It proposed 59 claims. Two AI reviewers read the full pages without seeing the checker’s decisions. They agreed the pages supported all 59.
 
 ```sh
 python3 step5_decide.py
@@ -213,12 +213,16 @@ What would you put in front of a sales rep?
 | Deliberate attacks | 24/40 | 16 |
 | Real-page example | 16/59 | 0, none proposed |
 
-The analyst still has to catch the 16 attacks that went unflagged. And on the sales comparison, all 16 flags would have sent someone back to check a supported claim. Would that actually save time?
+The analyst still has to catch the 16 attacks that went unflagged. And on the real pages, all 16 flags would have sent someone back to check a supported claim. Would that actually save time?
+
+**Before the pilot.** The queue above replays version 0.1.0. I’d choose one version, run all three samples through it again and have a person check the labels. Version 0.2.0 handled the attacks better and still missed my 70% bar for keeping supported claims.
 
 **The pilot I’d run.** Give two analysts the same 20 new briefs, including some with wrong prices. Alternate who gets flags. Ask a third reviewer to check prices and omissions against the sources without knowing who saw flags.
 
 - **Expand** if median review time falls at least 10%, every review finishes, no unsupported price survives in the flagged drafts and those drafts omit no more supported prices than ordinary review.
 - **Stop** if the system silently drops an item or an analyst approves an unsupported price in a flagged draft. The sales enablement lead disables prioritization, restores ordinary review and rechecks affected drafts.
+
+Twenty briefs can suggest whether the queue saves time. They can’t prove it’s safe. If analysts caught 20 out of 20 wrong prices, the true miss rate could still be as high as 14%, treating each price as independent. I’d keep checking every claim during a wider trial.
 
 That’s the proposed trial. I haven’t measured what the flags cost an analyst yet.
 

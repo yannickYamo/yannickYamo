@@ -155,6 +155,31 @@ class Steps(unittest.TestCase):
             route({'kept': ''})
 
 
+    def test_review_queue_table_matches_the_replay(self):
+        from review import workload
+        output = squeeze(run('step5_decide.py')[1])
+        for title, group in (('Fresh controlled cases', 'round2'), ('Deliberate attacks', 'attack'),
+                             ('Real-page example', 'pages')):
+            rows = observations(group)
+            flags, missed = workload(rows)
+            with self.subTest(sample=title):
+                self.assertRegex(README, rf'\| {title} \| {flags}/{len(rows)} \| {missed}\b')
+                self.assertIn(f'{group}: {flags}/{len(rows)} flagged, {missed} unsupported claims unflagged', output)
+
+    def test_f8_trace_is_printed_with_its_reason(self):
+        self.assertIn('Code: figure_not_in_quote -> proposed action: check evidence first',
+                      squeeze(run('step6_monitor.py')[1]))
+
+    def test_counts_and_arithmetic_in_the_readme(self):
+        total = sum(len(observations(group)) for group in ('round1', 'round2', 'attack', 'pages'))
+        self.assertIn(f'{total} saved decisions', README)
+        kept, supported = map(int, re.search(r'kept (\d+) of (\d+) supported claims', README).groups())
+        through, wrong = map(int, re.search(r'let (\d+) of (\d+) unsupported claims through', README).groups())
+        self.assertIn(f'{supported - kept} supported claims lost for {wrong - through} errors caught', README)
+        self.assertIn(f'300 minutes against {supported - kept} lost', README)
+        # Largest miss rate that still gives 20 catches in a row one time in 20.
+        self.assertIn(f'as high as {1 - 0.05 ** (1 / 20):.0%}', README)
+
     def test_rollback_preserves_every_claim_and_restores_order(self):
         from review import review_queue
         for group in ('round1', 'round2', 'attack', 'pages'):
