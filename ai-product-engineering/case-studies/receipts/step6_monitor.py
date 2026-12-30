@@ -1,5 +1,6 @@
 """What goes missing when you review only published claims?"""
 import argparse
+from review import replay
 import csv
 from pathlib import Path
 from lab import fraction, read_audit, score
@@ -7,6 +8,13 @@ from lab import fraction, read_audit, score
 
 def main(path=Path(__file__).with_name('example-audit.csv')):
     print('6. What goes missing when you review only published claims?')
+    if path == Path(__file__).with_name('example-audit.csv'):
+        trace = replay()
+        print('Historical trace f8 (prices from the saved example)')
+        print('  Claim:', trace['claim'])
+        print('  Quote:', trace['quote'])
+        print('  Code:', trace['reason'], '-> proposed action:', trace['review'])
+        print('Separate six-row teaching example')
     rows = read_audit(path)
     counts = score(rows)
     print('Review only what was published')

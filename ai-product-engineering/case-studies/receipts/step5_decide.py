@@ -1,5 +1,6 @@
 """Would you let the system silently remove claims?"""
 import argparse
+from review import workload
 from lab import decide, interval, observations, removed_per_catch, report, score
 
 
@@ -21,6 +22,13 @@ def main(minimum=80):
     print('Supported claims removed for each unsupported claim caught, if it caught every one')
     for share in (0.01, 0.10, 0.50):
         print(f'  {share:.0%} of proposals unsupported: {removed_per_catch(counts, share):.1f}')
+
+    print('Pilot simulation: retain every draft claim and flag rejected ones for review.')
+    for group in ('round2', 'attack', 'pages'):
+        rows = observations(group)
+        flags, missed = workload(rows)
+        print(f'  {group}: {flags}/{len(rows)} flagged, {missed} unsupported claims unflagged')
+    print('No automatic publication. Reviewer time and decisions are still unmeasured.')
 
 
 if __name__ == '__main__':

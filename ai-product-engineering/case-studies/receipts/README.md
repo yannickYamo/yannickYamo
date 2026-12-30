@@ -8,7 +8,13 @@ I built [Receipts](https://github.com/yannickYamo/receipts) to check whether a s
 
 ### Six questions. Six experiments.
 
-Follow a question below, or open the Python code for [Build](step1_build.py), [Break](step2_break.py), [Measure](step3_measure.py), [Improve](step4_improve.py), [Decide](step5_decide.py) or [Monitor](step6_monitor.py).
+**Start here.** With Python 3.10 or later, open the extracted folder containing [run.py](run.py). From the [full repository ZIP](https://github.com/yannickYamo/yannickYamo/archive/refs/heads/main.zip), that folder is `ai-product-engineering/case-studies/receipts`. From the lesson ZIP, it’s the top folder. No packages or API keys are required.
+
+```sh
+python3 run.py
+```
+
+Prefer to work through it yourself? Choose a question and run its command before reading the explanation.
 
 |  | Question | What you learn |
 |---|---|---|
@@ -19,13 +25,9 @@ Follow a question below, or open the Python code for [Build](step1_build.py), [B
 | [05 — Decide](#05--decide) | Would you let the system silently remove claims? | Release criteria and product judgment |
 | [06 — Monitor](#06--monitor) | What goes missing when you review only published claims? | Observability and continuous evaluation |
 
-You need Python 3.10 or later. There's nothing to install, no API key, and it all runs offline. [Download the ZIP](https://github.com/yannickYamo/yannickYamo/archive/refs/heads/main.zip), extract it and open a terminal in `ai-product-engineering/case-studies/receipts` inside the extracted repository. Run all six steps with one command.
+**What runs locally?** Steps 1 and 2 use the actual checker on a fictional deal. Steps 3–5 replay [339 saved decisions](outcomes.csv) from the 0.1.0 reader studies. Step 6 follows one real failure, then gives you an editable audit. The models never run during the replay.
 
-```sh
-python3 run.py
-```
-
-Steps 1 and 2 run the real code check on a fictional announcement. Steps 3 to 5 score [339 saved decisions](outcomes.csv) from the original studies using the 0.1.0 reader. The two controlled sets contain 120 claims each. Another 40 target known weaknesses and 59 come from a real research run. Step 6 uses a small fictional audit that you can edit. Throughout, *supported* means the page states the claim. Whether the page itself is right is a separate question, and nothing here answers it.
+Throughout this lab, *supported* means the page states the claim. The page itself could still be wrong.
 
 ## 01 — Build
 
@@ -34,6 +36,8 @@ Steps 1 and 2 run the real code check on a fictional announcement. Steps 3 to 5 
 ```sh
 python3 step1_build.py
 ```
+
+[Read the Python for step 1](step1_build.py)
 
 ```text
 Source: Northstar announced it would acquire Meridian for $42 million.
@@ -44,7 +48,7 @@ Claim AND quote say $43 million -> quote_not_in_source
 
 Grounding ties a claim to evidence you can inspect. [Open the code](step1_build.py) and follow the source, the quote and the claim into `check_claim`. If the agent changes the price in the claim, the number is missing from the quote. If it changes the quote to match, the quote is missing from the page. Ordinary code catches both, with no model involved, so the answer is the same every time.
 
-**What this proves.** A number that isn't in the quote gets caught, and so does a quote that isn't on the page.
+**What this proves.** The checker caught both price changes. What if the number stays the same but the buyer changes?
 
 **For your product.** Show the quote next to the claim. A reader can then check a price in seconds instead of redoing the research.
 
@@ -55,6 +59,8 @@ Grounding ties a claim to evidence you can inspect. [Open the code](step1_build.
 ```sh
 python3 step2_break.py
 ```
+
+[Read the Python for step 2](step2_break.py)
 
 ```text
 Source and quote: Northstar announced it would acquire Meridian for $42 million.
@@ -85,6 +91,8 @@ One example tells you a failure is possible. To compare six kinds of failure und
 ```sh
 python3 step3_measure.py
 ```
+
+[Read the Python for step 3](step3_measure.py)
 
 | Kind of error | Got past the code |
 |---|---:|
@@ -119,6 +127,8 @@ The second stage is a small model I call the reader. It reads each claim the cod
 python3 step4_improve.py
 ```
 
+[Read the Python for step 4](step4_improve.py)
+
 ![First set: 2 of 60 got through. Fresh set: 0 of 60 got through. Attack set: 16 of 40 got through.](escapes.svg)
 
 On the first set, unsupported claims getting through fell from 17 to 2. That's weak evidence, because I added the reader after seeing those failures. The fresh set is the fairer test, and there the reader stopped all 24 that got past the code. It lost no supported claims of its own. The eight that went missing had already been removed by the code.
@@ -142,6 +152,14 @@ Of the six saved attacks of this kind, five beat the reader too. It saw only the
 
 **For your product.** Ask who wrote the test cases and what they knew. A perfect score on familiar errors and 16 misses out of 40 under attack describe the same system.
 
+### Did more context help?
+
+The next reader saw surrounding text. On the same 40 attacks, 5 got through, down from 16. On 40 new attacks, 1 got through. That second result answers a different question because the examples changed.
+
+I also tested 20 pairs of pages. An unsupported claim passed once with instructions planted in the page and zero times on the plain versions. The difference was exactly the maximum allowed. I’d keep this test in the suite and expand it before relying on the reader with unfamiliar sites.
+
+The reader cost $0.36 per 100 claims at token list prices and averaged 5.52 seconds per claim. These [version 0.2.0 results](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/studies/RESULTS.md#L242-L267) cover the reader alone. The raw runs are unavailable. The scripts here replay the earlier version.
+
 ## 05 — Decide
 
 **Would you let the system silently remove claims?**
@@ -151,6 +169,8 @@ Half the claims in each controlled set were deliberately unsupported. In the att
 ```sh
 python3 step5_decide.py
 ```
+
+[Read the Python for step 5](step5_decide.py)
 
 ![Without the checker all 59 supported claims are published. With it 43 are published and 16 are removed. Precision is 100% both ways.](results.svg)
 
@@ -183,15 +203,58 @@ It fails at 80 and passes at 70, with the same 43 claims. That's why you agree t
 
 **What this proves.** In this sample, automatic removal reduced recall without improving precision. The case for silent removal has to come from pages where the agent gets things wrong.
 
-**For your product.** I'd hold silent removal. I'd flag the uncertain claims, show the analyst the quote with its table row and heading, and let them decide. I'd change my mind if a larger sample, with real errors in it, showed that the claims caught are worth more than the claims lost.
+### Your release decision
+
+Before reading my choice, pick one option. Which error would a customer have to live with?
+
+| Option | Benefit | Cost |
+| --- | --- | --- |
+| Publish everything | Preserve every useful fact. | The buyer also sees unsupported claims. |
+| Delete rejected claims | Catch many familiar mistakes without using an analyst’s time. | Some useful prices disappear and some attacks still pass. |
+| Prioritize human review | Keep the evidence available for correction. | Every item still needs review. Flags may slow the analyst down. |
+
+### What I would release
+
+**Try flags with an internal sales team. Keep every claim in the draft.** The analyst sees flagged items first, with the claim, quote and reason side by side. The analyst still checks the remaining items before approving the report.
+
+[The prototype](review.py) maps each historical rejection to a flag. Run step 5 to see the queue it would have created.
+
+| Sample | Flagged for review | Unsupported claims left unflagged |
+| --- | ---: | ---: |
+| Fresh controlled cases | 68/120 | 0 |
+| Deliberate attacks | 24/40 | 16 |
+| Real-page example | 16/59 | 0, none proposed |
+
+The attack row explains why unflagged claims still need review. The last row explains why I’d measure time. Some flags could help an analyst repair a weak quote. Others could waste time. The saved decisions alone can’t tell us which effect wins.
+
+**Proposed pilot, still unrun.** The sales enablement lead owns the decision. Give two analysts the same 20 new briefs. For each brief one gets the ordinary draft and the other gets flags. Alternate who gets flags. A third reviewer checks final prices and omissions against the source pages without seeing the assignment.
+
+- **Expand to a larger trial** only if median review time falls at least 10%, no unsupported price survives in the flagged drafts, and the flagged group omits no more supported prices than the ordinary group. Include briefs with known wrong prices. Count unfinished reviews as failures.
+- **Stop immediately** if a draft loses an item automatically or a flagged draft reaches approval with an unsupported price. The owner disables prioritization, restores ordinary review and rechecks affected drafts. Run the regression below before resuming.
+
+These are proposed thresholds for a small trial. An offline replay estimates flag volume. It cannot establish a time saving.
 
 ## 06 — Monitor
 
 **What goes missing when you review only published claims?**
 
+### Follow one missing price
+
+[Trace f8](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/traces/run3_facts_blind.jsonl#L9) paired three plan prices with a quote that contained only the heading *Day passes (per agent per day)*. The price check returned `figure_not_in_quote`. Both [reviewer A](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/traces/labels_A.jsonl#L9) and [reviewer B](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/traces/labels_B.jsonl#L9) judged that the full page supported the claim and the excerpt did not.
+
+The checker correctly identified missing evidence in the quote. Deleting the entire claim also hid useful information. The new test expects the check to fail, the proposed action to be **check evidence first**, and the draft to retain the claim and quote. Disabling flags returns it to ordinary review.
+
+```sh
+python3 -m unittest test_steps.Steps.test_f8_missing_prices_stay_available_for_review
+```
+
+[The replay](review.py) checks the saved excerpt. The original full page is unavailable. The prices belong to this historical example. The second half of the script uses a separate six-row teaching file.
+
 ```sh
 python3 step6_monitor.py
 ```
+
+[Read the Python for step 6](step6_monitor.py)
 
 ```text
 Review only what was published
@@ -233,6 +296,10 @@ Export the sample before filtering, including every removal. When all rows are p
 
 **For your product.** Budget for the sample. If 1% of claims are wrong, you need to label about 300 to expect to see three of them.
 
+### Try this on your own product
+
+Pick a claim your users rely on. Keep one correct example, one plausible error and one useful claim your system wrongly discarded. Write down who pays for each mistake, what result would change your release decision and how you’ll restore the previous behavior. Turn the discarded claim into a regression test.
+
 ## What the evidence can and can't tell you
 
 - **The labels have limits.** Two models from the same family judged the 59 real-page claims. Agreement can hide shared mistakes. This lesson uses their saved labels and makes no claim of independent human validation.
@@ -247,7 +314,7 @@ python3 -m unittest test_lab.py test_steps.py
 python3 chart.py
 ```
 
-The tests check the scores, charts, output blocks and main figures on this page against the data. Figures from the 24-page study are quoted from its report. The second command redraws the charts. To rebuild the data itself, get the original claims and saved answers from the Receipts repository:
+The [regression tests](test_steps.py) cover the saved price failure, the flag queue and the return to ordinary review. The tests check the scores, charts, output blocks and main figures on this page against the data. Figures from the 24-page study are quoted from its report. The second command redraws the charts. To rebuild the data itself, get the original claims and saved answers from the Receipts repository:
 
 ```sh
 git clone https://github.com/yannickYamo/receipts.git receipts-source

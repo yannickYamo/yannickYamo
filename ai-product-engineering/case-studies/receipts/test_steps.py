@@ -135,5 +135,37 @@ class Steps(unittest.TestCase):
         self.assertEqual(run('step2_break.py', 'Northstar', 'rejected', 'Meridian')[0], 2)
 
 
+    def test_f8_missing_prices_stay_available_for_review(self):
+        from review import replay, route
+        record = replay()
+        self.assertEqual(record['reason'], 'figure_not_in_quote')
+        self.assertEqual(record['label'], 'supported')
+        self.assertEqual(record['quote'], 'Day passes (per agent per day)')
+        self.assertIn('$2, $7 and $12', record['claim'])
+        self.assertEqual(record['review'], 'check evidence first')
+        self.assertEqual(route(record, enabled=False), 'standard review')
+
+    def test_review_load_and_residual_risk(self):
+        from review import workload, route
+        self.assertEqual(workload(observations('round2')), (68, 0))
+        self.assertEqual(workload(observations('attack')), (24, 16))
+        self.assertEqual(workload(observations('pages')), (16, 0))
+        self.assertEqual(route({'kept': '1'}), 'standard review')
+        with self.assertRaises(ValueError):
+            route({'kept': ''})
+
+
+    def test_rollback_preserves_every_claim_and_restores_order(self):
+        from review import review_queue
+        for group in ('round1', 'round2', 'attack', 'pages'):
+            rows = observations(group)
+            expected = [r for r in rows if r['kept'] == '0'] + [r for r in rows if r['kept'] == '1']
+            for enabled, order in ((True, expected), (False, rows)):
+                queue = review_queue(rows, enabled)
+                self.assertEqual([r['id'] for r in queue], [r['id'] for r in order])
+                if not enabled:
+                    self.assertTrue(all(r['review'] == 'standard review' for r in queue))
+
+
 if __name__ == '__main__':
     unittest.main()

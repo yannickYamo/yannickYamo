@@ -1,15 +1,42 @@
-# AI Product Engineering
+# The demo works. Would you ship it?
 
-**How do you know an AI system got better for the people who use it?**
+I ran the prompts from an open-source sales agent to help me sell Freshdesk against Zendesk. It wrote a comparison a rep could take into a call. Then I tried to check the prices.
 
-## [Start the course · Can you fool a fact checker with a real quote?](case-studies/receipts/README.md)
+My audit flagged **175 details across 109 lines**. None of those lines included a link. If a customer challenged a price, I’d have to find the source myself.
 
-Run six Python experiments on grounding, hallucination detection and evaluation design. The course includes 339 saved decisions and runs offline without an API key.
+I built [Receipts](https://github.com/yannickYamo/receipts) to check the evidence behind each claim. It caught every unsupported claim on one test and missed 16 on the next. You can run both.
+
+## [Lab 01 · Can you fool a fact checker with a real quote?](case-studies/receipts/README.md)
+
+Six Python experiments on grounding, hallucination detection and evaluation design. Run them offline with Python 3.10 or later. No API key required.
 
 ```sh
-# From the repository root with Python 3.10 or later
+# From the profile repository root
 python3 ai-product-engineering/case-studies/receipts/run.py
 ```
+
+[Build](case-studies/receipts/step1_build.py) · [Break](case-studies/receipts/step2_break.py) · [Measure](case-studies/receipts/step3_measure.py) · [Improve](case-studies/receipts/step4_improve.py) · [Decide](case-studies/receipts/step5_decide.py) · [Monitor](case-studies/receipts/step6_monitor.py)
+
+### Release review
+
+| Before shipping | What we learned | Evidence |
+| --- | --- | --- |
+| What does the baseline miss? | Code alone missed all 10 changes in meaning. | [Replay](case-studies/receipts/step3_measure.py) |
+| Did the change help? | On fresh cases from familiar categories, the reader blocked the remaining 24 errors. None of 60 escaped. | [Replay](case-studies/receipts/step4_improve.py) |
+| What still breaks? | An agent that saw the code got 16 of 40 deliberately false claims through. | [Saved decisions](case-studies/receipts/outcomes.csv) |
+| Did the next fix hold? | A later reader missed 5 of those same 40 and 1 of 40 new attacks. | [Reported only](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/studies/RESULTS.md#L257-L262) |
+| What does the user lose? | The checker removed 16 of 59 page-supported claims in one comparison. | [Replay](case-studies/receipts/step5_decide.py) |
+| What does it cost? | The later reader averaged 5.52 seconds per claim at $0.36 per 100 claims at list price. | [Reported only](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/studies/RESULTS.md#L267) |
+| What remains unverified? | Independent human validation of the claim labels and ongoing production performance. | [Evidence limits](case-studies/receipts/README.md#what-the-evidence-can-and-cant-tell-you) |
+| What would I ship? | An internal trial that moves uncertain claims to the front of the review queue. Every claim stays in the draft. | [Pilot rules](case-studies/receipts/README.md#what-i-would-release) |
+
+The replay uses saved judgments from the original reader. The later study used a different version and its raw runs are unavailable. The proposed pilot has yet to run.
+
+### Where the example came from
+
+I replayed the prompts from the [Awesome LLM Apps sales agent](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/4b2ac4a47c063bd30402b1a49181a0b4d6bd978b/advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) with Claude Sonnet and Claude Code search, skipping the image stage. This was one adapted run. A missing link tells us how hard a detail is to verify. It says nothing about whether the detail is correct.
+
+The [audit](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/baseline/AUDIT.json) counted pattern matches including quotes, attributions, prices and dates. A manual review of 40 sampled matches found 32 checkable facts, 28 distinct. The [replay method](https://github.com/yannickYamo/receipts/blob/4a542bb80c0fde35a8cd48ddc24d22895dd0a572/bench/baseline/run.py) is public. The original comparison is unpublished.
 
 ## More experiments
 
